@@ -47,6 +47,7 @@ export function SiteHeader({
           <Logo
             priority
             className="-ml-0.5"
+            showWordmark={false}
             wordmarkClassName={
               overlay ? "text-cream/75" : "text-ink/60"
             }
@@ -103,7 +104,7 @@ export function SiteHeader({
       {open ? (
         <div className="animate-fade fixed inset-0 z-50 flex flex-col bg-ink px-6 py-6 text-cream">
           <div className="flex items-center justify-between">
-            <Logo wordmarkClassName="text-cream/70" />
+            <Logo showWordmark={false} wordmarkClassName="text-cream/70" />
             <button
               type="button"
               onClick={() => setOpen(false)}
