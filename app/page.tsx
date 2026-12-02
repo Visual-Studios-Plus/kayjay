@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { RoomsCarousel, ExperiencesFeature } from "@/components/rooms-carousel";
+import { ScrollThemeController } from "@/components/scroll-theme-controller";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export default function HomePage() {
   return (
     <>
+      <ScrollThemeController />
       <SiteHeader />
 
       <main>
@@ -58,7 +60,7 @@ export default function HomePage() {
         </section>
 
         {/* The retreat */}
-        <section id="retreat" className="flex min-h-svh scroll-mt-24 items-center justify-center bg-cream py-16 md:min-h-[130svh] md:py-20">
+        <section id="retreat" className="flex min-h-svh scroll-mt-24 items-center justify-center py-16 md:min-h-[130svh] md:py-20">
           <div className="container-x flex flex-col items-center text-center">
             <Logo
               widthClassName="w-[196px] md:w-[236px]"
@@ -103,7 +105,7 @@ export default function HomePage() {
         {/* Experiences */}
         <section
           id="experiences"
-          className="scroll-mt-24 bg-cream pb-24 md:pb-32"
+          className="scroll-mt-24 pb-24 md:pb-32"
         >
           <div className="container-x">
             <h2 className="display mx-auto max-w-[960px] text-center text-[clamp(2.75rem,6.4vw,6rem)] uppercase">
@@ -131,7 +133,7 @@ export default function HomePage() {
         </section>
 
         {/* Reserve */}
-        <section id="reserve" className="scroll-mt-24 bg-cream pb-28 md:pb-40">
+        <section id="reserve" className="scroll-mt-24 pb-28 md:pb-40">
           <div className="container-x flex flex-col items-center text-center">
             <p className="eyebrow text-pink">Reservations</p>
             <h2 className="display mt-6 text-[clamp(2.9rem,7vw,6.25rem)]">
