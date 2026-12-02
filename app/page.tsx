@@ -66,6 +66,7 @@ export default function HomePage() {
               widthClassName="w-[196px] md:w-[236px]"
               imageClassName="brightness-[0.36] saturate-[0.55]"
               wordmarkClassName="text-ink/70"
+              showWordmark={false}
             />
             <p className="mt-8 max-w-[660px] text-[15px] font-medium leading-[1.8] text-muted md:text-base">
               Along the golden shores of Uswetakeiyawa, discover an intimate

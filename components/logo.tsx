@@ -7,12 +7,14 @@ export function Logo({
   wordmarkClassName = "",
   widthClassName = "w-[112px] md:w-[136px]",
   priority = false,
+  showWordmark = true,
 }: {
   className?: string;
   imageClassName?: string;
   wordmarkClassName?: string;
   widthClassName?: string;
   priority?: boolean;
+  showWordmark?: boolean;
 }) {
   return (
     <Link
@@ -35,11 +37,13 @@ export function Logo({
           className={`absolute inset-x-0 top-0 h-auto w-full ${imageClassName}`}
         />
       </span>
-      <span
-        className={`pl-0.5 text-[8px] font-medium uppercase tracking-[0.46em] transition-opacity duration-300 group-hover:opacity-70 ${wordmarkClassName}`}
-      >
-        Hotels
-      </span>
+      {showWordmark && (
+        <span
+          className={`pl-0.5 text-[8px] font-medium uppercase tracking-[0.46em] transition-opacity duration-300 group-hover:opacity-70 ${wordmarkClassName}`}
+        >
+          Hotels
+        </span>
+      )}
     </Link>
   );
 }
