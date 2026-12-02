@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { Logo } from "@/components/logo";
-import { RoomsCarousel, ExperiencesCarousel } from "@/components/rooms-carousel";
+import { RoomsCarousel, ExperiencesFeature } from "@/components/rooms-carousel";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -58,14 +58,14 @@ export default function HomePage() {
         </section>
 
         {/* The retreat */}
-        <section id="retreat" className="scroll-mt-24 bg-cream py-24 md:py-32">
+        <section id="retreat" className="flex min-h-svh scroll-mt-24 items-center justify-center bg-cream py-16 md:min-h-[130svh] md:py-20">
           <div className="container-x flex flex-col items-center text-center">
             <Logo
               widthClassName="w-[196px] md:w-[236px]"
               imageClassName="brightness-[0.36] saturate-[0.55]"
               wordmarkClassName="text-ink/70"
             />
-            <p className="mt-12 max-w-[660px] text-[15px] font-medium leading-[1.8] text-muted md:text-base">
+            <p className="mt-8 max-w-[660px] text-[15px] font-medium leading-[1.8] text-muted md:text-base">
               Along the golden shores of Uswetakeiyawa, discover an intimate
               coastal hideaway. Eight rooms, a sunlit pool and the Indian Ocean
               just beyond — a place to trade the everyday for easy, unhurried
@@ -84,7 +84,7 @@ export default function HomePage() {
               Your room by sea
             </h2>
 
-            <div className="mx-auto mt-12 max-w-[1280px] md:mt-16">
+            <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 md:mt-16">
               <RoomsCarousel />
             </div>
 
@@ -111,11 +111,11 @@ export default function HomePage() {
               <br />
               experiences for
               <br />
-              travellers
+              travelers
             </h2>
 
             <div className="mx-auto mt-14 max-w-[1100px] md:mt-16">
-              <ExperiencesCarousel />
+              <ExperiencesFeature />
             </div>
 
             <div className="mx-auto mt-8 flex max-w-[1100px] flex-col items-center justify-between gap-4 sm:flex-row">

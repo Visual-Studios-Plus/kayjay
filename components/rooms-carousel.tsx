@@ -120,7 +120,7 @@ export function RoomsCarousel() {
     >
       <div ref={viewportRef} className="relative w-full overflow-hidden bg-cream">
         <div
-          className={`flex items-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] sm:gap-10 md:gap-14 ${
+          className={`flex items-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] sm:gap-10 md:gap-[6vw] ${
             offset === null ? "opacity-0" : "opacity-100"
           }`}
           style={{
@@ -138,8 +138,8 @@ export function RoomsCarousel() {
                 }}
                 className={`relative shrink-0 overflow-hidden bg-sand transition-all duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
                   active
-                    ? "h-[340px] w-[80vw] scale-100 opacity-100 sm:h-[440px] sm:w-[66vw] md:h-[500px] md:w-[58vw] max-w-[820px]"
-                    : "h-[320px] w-[72vw] scale-100 opacity-80 sm:h-[410px] sm:w-[38vw] md:h-[465px] md:w-[22vw] max-w-[300px]"
+                    ? "h-[340px] w-[80vw] scale-100 opacity-100 sm:h-[440px] sm:w-[66vw] md:h-[500px] md:w-[66vw] md:max-w-[1025px]"
+                    : "h-[320px] w-[72vw] scale-100 opacity-80 sm:h-[410px] sm:w-[66vw] md:h-[465px] md:w-[66vw] md:max-w-[1025px]"
                 }`}
                 aria-hidden={!active}
               >
@@ -272,8 +272,6 @@ export function ExperiencesCarousel() {
   }, [centreSlide, index]);
 
   const current = EXPERIENCE_SLIDES[index];
-  const previous = (index - 1 + EXPERIENCE_SLIDES.length) % EXPERIENCE_SLIDES.length;
-  const next = (index + 1) % EXPERIENCE_SLIDES.length;
 
   function goTo(nextIndex: number) {
     setIndex((nextIndex + EXPERIENCE_SLIDES.length) % EXPERIENCE_SLIDES.length);
@@ -441,6 +439,60 @@ export function ExperiencesCarousel() {
               }`}
             />
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ExperiencesFeature() {
+  const experience = EXPERIENCE_SLIDES[0];
+
+  return (
+    <div className="grid gap-5 md:grid-cols-[0.9fr_1.1fr] md:gap-6">
+      <div className="relative aspect-[1.05] overflow-hidden bg-sand md:aspect-auto md:min-h-[440px]">
+        <Image
+          src={experience.mainImage}
+          alt="Sunlit swimming pool beside the coast"
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 42vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="grid content-start gap-5">
+        <div className="grid grid-cols-2 gap-4 md:gap-5">
+          <div className="relative aspect-[1.12] overflow-hidden bg-sand">
+            <Image
+              src={experience.leftImage}
+              alt="Ocean view from the property"
+              fill
+              sizes="(max-width: 768px) 48vw, 27vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[1.12] overflow-hidden bg-sand">
+            <Image
+              src={experience.rightImage}
+              alt="Green garden grounds at the property"
+              fill
+              sizes="(max-width: 768px) 48vw, 27vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+        <div className="max-w-[660px] text-[13px] leading-[1.75] text-muted md:text-[14px]">
+          <p>
+            Where the ocean meets effortless comfort. Designed for travelers
+            seeking sun-soaked days and tranquil nights, Kay Jay Beach Front
+            places you just steps from the shoreline. Wake up to sweeping sea
+            views, unwind to the rhythm of the waves, and experience coastal
+            hospitality at its finest.
+          </p>
+          <Link href={experience.href} className="btn-quiet mt-4">
+            View experiences
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </div>
