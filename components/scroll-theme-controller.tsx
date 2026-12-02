@@ -45,29 +45,41 @@ export function ScrollThemeController() {
         0,
       );
 
-    const enterDark = () => {
-      body.classList.add("scroll-dark");
-      theme.play();
-    };
-    const returnToLight = () => {
-      body.classList.remove("scroll-dark");
-      theme.reverse();
+    let targetIsDark: boolean | null = null;
+
+    const updateTheme = () => {
+      const rooms = document.querySelector<HTMLElement>("#rooms");
+      if (!rooms) return;
+
+      const roomsBounds = rooms.getBoundingClientRect();
+      const roomsCenter = roomsBounds.top + roomsBounds.height / 2;
+      const shouldBeDark = roomsCenter <= window.innerHeight / 2;
+      if (shouldBeDark === targetIsDark) return;
+
+      targetIsDark = shouldBeDark;
+      body.classList.toggle("scroll-dark", shouldBeDark);
+      if (shouldBeDark) {
+        theme.play();
+      } else {
+        theme.reverse();
+      }
     };
 
     const trigger = ScrollTrigger.create({
       trigger: "#rooms",
-      start: "top center",
-      endTrigger: document.body,
-      end: "bottom bottom",
-      onEnter: enterDark,
-      onEnterBack: enterDark,
-      onLeaveBack: returnToLight,
+      start: "center center",
+      end: "max",
+      onUpdate: updateTheme,
+      onRefresh: updateTheme,
     });
 
-    body.classList.toggle("scroll-dark", trigger.isActive);
-    theme.progress(trigger.isActive ? 1 : 0);
+    window.addEventListener("scroll", updateTheme, { passive: true });
+    window.addEventListener("resize", updateTheme);
+    updateTheme();
 
     return () => {
+      window.removeEventListener("scroll", updateTheme);
+      window.removeEventListener("resize", updateTheme);
       trigger.kill();
       theme.kill();
       gsap.set([...creamSurfaces, ...sandSurfaces], {

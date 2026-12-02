@@ -51,16 +51,7 @@ body #retreat img {
 }
 
 body.scroll-dark {
-  background-color: #171915;
   color: #f8f4ea;
-}
-
-body.scroll-dark main .bg-cream {
-  background-color: #171915;
-}
-
-body.scroll-dark main .bg-sand {
-  background-color: #171915;
 }
 
 body.scroll-dark main [class*="text-ink"] {
