@@ -19,6 +19,27 @@ export function ScrollThemeController() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const duration = reduceMotion ? 0.01 : 1.25;
+    const heroImage = document.querySelector<HTMLElement>(
+      "[data-hero-parallax]",
+    );
+    const heroParallax =
+      heroImage && !reduceMotion
+        ? gsap.fromTo(
+            heroImage,
+            { yPercent: -4, scale: 1.12 },
+            {
+              yPercent: 8,
+              scale: 1.12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: 1,
+              },
+            },
+          )
+        : null;
 
     const theme = gsap
       .timeline({ paused: true })
@@ -81,6 +102,9 @@ export function ScrollThemeController() {
       window.removeEventListener("scroll", updateTheme);
       window.removeEventListener("resize", updateTheme);
       trigger.kill();
+      heroParallax?.scrollTrigger?.kill();
+      heroParallax?.kill();
+      if (heroImage) gsap.set(heroImage, { clearProps: "transform" });
       theme.kill();
       gsap.set([...creamSurfaces, ...sandSurfaces], {
         clearProps: "backgroundColor",

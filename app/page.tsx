@@ -15,13 +15,17 @@ export default function HomePage() {
 
       <main>
         {/* Hero */}
-        <section className="relative flex h-svh max-h-[1080px] min-h-[720px] items-center overflow-hidden">
+        <section
+          id="hero"
+          className="relative flex h-svh max-h-[1080px] min-h-[720px] items-center overflow-hidden"
+        >
           <Image
             src="/images/hero-cove.jpg"
             alt="Turquoise water, moored boats and overhanging palms on the KayJay Beach Front shoreline"
             fill
             priority
             sizes="100vw"
+            data-hero-parallax
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/10 to-ink/35" />
@@ -39,7 +43,7 @@ export default function HomePage() {
             </h1>
             <Link
               href="/booking"
-              className="animate-rise group mt-10 inline-flex h-[66px] items-center gap-4 rounded-full border border-cream/65 px-9 text-[10px] font-medium uppercase tracking-[0.24em] text-cream backdrop-blur-[2px] transition-colors duration-300 hover:bg-cream hover:text-ink md:mt-12"
+              className="animate-rise group mt-10 inline-flex h-[74px] w-[260px] items-center justify-center gap-4 rounded-[50%] border border-cream/65 text-[12px] font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-[2px] transition-colors duration-300 hover:bg-cream hover:text-ink md:mt-12"
               style={{ animationDelay: "300ms" }}
             >
               Find your room
