@@ -9,33 +9,33 @@ const slides = [
   {
     name: "Deluxe Sea View",
     note: "Room 04 · King bed · Sea-facing balcony",
-    mainImage: "/images/room-luxury.jpg",
+    mainImage: "/images/images/1-DR.jpg",
     mainPosition: "object-center",
-    leftImage: "/images/room-standard.jpg",
+    leftImage: "/images/images/5-DR.jpg",
     leftPosition: "object-center",
-    rightImage: "/images/room-standard.jpg",
+    rightImage: "/images/images/6-DR.jpg",
     rightPosition: "object-right",
     href: "/booking?room=deluxe",
   },
   {
     name: "Garden Room",
     note: "Room 02 · Queen bed · Private veranda",
-    mainImage: "/images/room-standard.jpg",
+    mainImage: "/images/images/5-DR.jpg",
     mainPosition: "object-center",
-    leftImage: "/images/room-luxury.jpg",
+    leftImage: "/images/images/6-DR.jpg",
     leftPosition: "object-center",
-    rightImage: "/images/pool.jpg",
+    rightImage: "/images/images/1-DR.jpg",
     rightPosition: "object-center",
     href: "/booking?room=garden",
   },
   {
     name: "Ocean Suite",
     note: "Room 07 · King bed & daybed · Private terrace",
-    mainImage: "/images/room-luxury.jpg",
-    mainPosition: "object-bottom",
-    leftImage: "/images/pool.jpg",
+    mainImage: "/images/images/6-DR.jpg",
+    mainPosition: "object-center",
+    leftImage: "/images/images/1-DR.jpg",
     leftPosition: "object-center",
-    rightImage: "/images/ocean.jpg",
+    rightImage: "/images/images/5-DR.jpg",
     rightPosition: "object-center",
     href: "/booking?room=suite",
   },
@@ -57,6 +57,9 @@ const EXPERIENCE_SLIDES = [
 
 export function RoomsCarousel() {
   const [index, setIndex] = useState(0);
+  const [nightMode, setNightMode] = useState(
+    () => typeof document !== "undefined" && document.body.classList.contains("scroll-dark"),
+  );
   const [offset, setOffset] = useState<number | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -68,6 +71,27 @@ export function RoomsCarousel() {
     setOffset(
       (viewport.clientWidth - slide.clientWidth) / 2 - slide.offsetLeft,
     );
+  }, []);
+
+  useEffect(() => {
+    const syncTheme = (event: Event) => {
+      const customEvent = event as CustomEvent<{ dark: boolean }>;
+      setNightMode(customEvent.detail.dark);
+    };
+
+    const syncBodyClass = () => {
+      setNightMode(document.body.classList.contains("scroll-dark"));
+    };
+
+    syncBodyClass();
+    window.addEventListener("kayjay-theme-change", syncTheme);
+    const observer = new MutationObserver(syncBodyClass);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    return () => {
+      window.removeEventListener("kayjay-theme-change", syncTheme);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -118,7 +142,7 @@ export function RoomsCarousel() {
         }
       }}
     >
-      <div ref={viewportRef} className="relative w-full overflow-hidden bg-cream">
+      <div ref={viewportRef} className="relative w-full overflow-hidden bg-transparent">
         <div
           className={`flex items-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] sm:gap-10 md:gap-[6vw] ${
             offset === null ? "opacity-0" : "opacity-100"
@@ -136,7 +160,7 @@ export function RoomsCarousel() {
                 ref={(node) => {
                   slideRefs.current[railIndex] = node;
                 }}
-                className={`relative shrink-0 overflow-hidden bg-sand transition-all duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
+                className={`relative shrink-0 overflow-hidden bg-transparent transition-all duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
                   active
                     ? "h-[340px] w-[80vw] scale-100 opacity-100 sm:h-[440px] sm:w-[66vw] md:h-[500px] md:w-[66vw] md:max-w-[1025px]"
                     : "h-[320px] w-[72vw] scale-100 opacity-80 sm:h-[410px] sm:w-[66vw] md:h-[465px] md:w-[66vw] md:max-w-[1025px]"
@@ -149,8 +173,17 @@ export function RoomsCarousel() {
                   fill
                   priority={railIndex === 1}
                   sizes="(max-width: 640px) 80vw, (max-width: 1024px) 66vw, 820px"
-                  className={`object-cover transition-transform duration-700 ${
-                    active ? "scale-100" : "scale-[1.03]"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${
+                    nightMode ? "opacity-0" : "opacity-100"
+                  } ${slide.mainPosition}`}
+                />
+                <Image
+                  src={slide.mainImage.replace("-DR.jpg", "-NR.jpg")}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 80vw, (max-width: 1024px) 66vw, 820px"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${
+                    nightMode ? "opacity-100" : "opacity-0"
                   } ${slide.mainPosition}`}
                 />
                 {active ? (

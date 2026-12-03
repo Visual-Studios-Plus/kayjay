@@ -79,6 +79,11 @@ export function ScrollThemeController() {
 
       targetIsDark = shouldBeDark;
       body.classList.toggle("scroll-dark", shouldBeDark);
+      window.dispatchEvent(
+        new CustomEvent("kayjay-theme-change", {
+          detail: { dark: shouldBeDark },
+        }),
+      );
       if (shouldBeDark) {
         theme.play();
       } else {
