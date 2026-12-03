@@ -77,7 +77,7 @@ export function SiteHeader({
               : "border-b border-ink/10 bg-cream/90 text-ink backdrop-blur-md"
         }`}
       >
-        <div className="container-x flex h-20 items-center justify-between gap-6 md:h-[108px]">
+        <div className="container-x flex h-[55px] items-center justify-between gap-6 md:h-[84px]">
           <Logo
             priority
             className="-ml-0.5"
