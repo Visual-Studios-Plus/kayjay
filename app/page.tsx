@@ -31,12 +31,6 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/10 to-ink/35" />
 
           <div className="container-x relative z-10 flex flex-col items-center text-center text-cream">
-            <p
-              className="eyebrow animate-rise mb-7 text-cream/70"
-              style={{ animationDelay: "120ms" }}
-            >
-              Kay Jay Beach Front · Sri Lanka
-            </p>
             <h1 className="display animate-rise text-[clamp(3.6rem,9.2vw,8.25rem)]">
               <span className="block">A slower kind</span>
               <span className="mt-1 block">of seaside.</span>
@@ -125,10 +119,7 @@ export default function HomePage() {
               <ExperiencesFeature />
             </div>
 
-            <div className="mx-auto mt-8 flex max-w-[1100px] flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-[12px] uppercase tracking-[0.2em] text-muted">
-                Pool · Ocean · Gardens
-              </p>
+            <div className="mx-auto mt-8 flex max-w-[1100px] items-center justify-end gap-4">
               <Link href="/booking" className="btn-quiet">
                 Plan your stay
                 <ArrowUpRight className="h-3.5 w-3.5" />

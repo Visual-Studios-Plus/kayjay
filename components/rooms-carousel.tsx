@@ -250,27 +250,11 @@ export function RoomsCarousel() {
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-6">
-        <Link href={current.href} className="btn-quiet sm:hidden">
+      <div className="mt-5 sm:hidden">
+        <Link href={current.href} className="btn-quiet">
           View this stay
           <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
-        <div className="ml-auto flex items-center gap-2.5">
-          {slides.map((slide, slideIndex) => (
-            <button
-              key={`${slide.name}-dot-${slideIndex}`}
-              type="button"
-              onClick={() => goTo(slideIndex)}
-              aria-label={`Show ${slide.name}`}
-              aria-current={slideIndex === index ? "true" : undefined}
-              className={`h-[2px] transition-all duration-300 ${
-                slideIndex === index
-                  ? "w-10 bg-pink"
-                  : "w-5 bg-ink/20 hover:bg-ink/40"
-              }`}
-            />
-          ))}
-        </div>
       </div>
 
       <div className="sr-only" aria-live="polite">
