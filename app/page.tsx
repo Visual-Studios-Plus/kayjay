@@ -45,20 +45,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 z-10">
-            <div className="container-x flex items-end justify-between pb-7 text-cream/70">
-              <p className="eyebrow text-[9px] md:text-[10px]">
-                Uswetakeiyawa · Sri Lanka
-              </p>
-              <p className="hidden font-display text-[13px] tracking-wide md:block">
-                Est. on the Indian Ocean
-              </p>
-            </div>
-          </div>
         </section>
 
         {/* The retreat */}
-        <section id="retreat" className="flex min-h-svh scroll-mt-24 items-center justify-center py-16 md:min-h-[130svh] md:py-20">
+        <section id="retreat" className="relative flex min-h-svh scroll-mt-24 items-center justify-center py-16 md:min-h-[130svh] md:py-20">
           <div className="container-x flex flex-col items-center text-center">
             <Logo
               widthClassName="w-[196px] md:w-[236px]"
