@@ -228,33 +228,27 @@ export function RoomsCarousel() {
           })}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-4 z-10 flex justify-end px-4 sm:top-5 sm:px-6">
-          <div className="flex gap-2">
+        {/* Arrows on either side of the active image */}
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <div className="relative flex w-[80vw] items-center justify-between px-3 sm:w-[66vw] sm:px-5 md:max-w-[1025px]">
             <button
               type="button"
               onClick={() => goTo(index - 1)}
               aria-label="Previous room"
-              className="pointer-events-auto flex h-10 w-10 items-center justify-center border border-cream/50 bg-ink/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-11 sm:w-11"
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center border border-cream/50 bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-14 sm:w-14"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
             <button
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label="Next room"
-              className="pointer-events-auto flex h-10 w-10 items-center justify-center border border-cream/50 bg-ink/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-11 sm:w-11"
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center border border-cream/50 bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-14 sm:w-14"
             >
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
           </div>
         </div>
-      </div>
-
-      <div className="mt-5 sm:hidden">
-        <Link href={current.href} className="btn-quiet">
-          View this stay
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
       </div>
 
       <div className="sr-only" aria-live="polite">

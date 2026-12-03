@@ -196,3 +196,17 @@ textarea.field {
     background: #fff;
   }
 }
+
+/* Retreat waves */
+@keyframes wave-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.wave-layer { left: 0; animation: wave-drift linear infinite; will-change: transform; }
+.wave-slow { animation-duration: 38s; }
+.wave-mid { animation-duration: 26s; animation-direction: reverse; }
+.wave-fast { animation-duration: 18s; }
+@media (prefers-reduced-motion: reduce) {
+  .wave-layer { animation: none; }
+}
+
