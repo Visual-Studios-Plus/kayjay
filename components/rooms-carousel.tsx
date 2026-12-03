@@ -45,11 +45,11 @@ const EXPERIENCE_SLIDES = [
   {
     name: "The Poolside",
     note: "Sunlit pool and terrace",
-    mainImage: "/images/pool.jpg",
+    mainImage: "/images/images/3-D.jpg",
     mainPosition: "object-center",
-    leftImage: "/images/ocean.jpg",
+    leftImage: "/images/images/2-D.jpg",
     leftPosition: "object-center",
-    rightImage: "/images/grounds.jpg",
+    rightImage: "/images/images/7-D.jpg",
     rightPosition: "object-center",
     href: "/booking",
   },
@@ -480,6 +480,30 @@ export function ExperiencesCarousel() {
 
 export function ExperiencesFeature() {
   const experience = EXPERIENCE_SLIDES[0];
+  const [nightMode, setNightMode] = useState(
+    () => typeof document !== "undefined" && document.body.classList.contains("scroll-dark"),
+  );
+
+  useEffect(() => {
+    const syncTheme = (event: Event) => {
+      const customEvent = event as CustomEvent<{ dark: boolean }>;
+      setNightMode(customEvent.detail.dark);
+    };
+
+    const syncBodyClass = () => {
+      setNightMode(document.body.classList.contains("scroll-dark"));
+    };
+
+    syncBodyClass();
+    window.addEventListener("kayjay-theme-change", syncTheme);
+    const observer = new MutationObserver(syncBodyClass);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    return () => {
+      window.removeEventListener("kayjay-theme-change", syncTheme);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div className="grid gap-5 md:grid-cols-[0.9fr_1.1fr] md:gap-6">
@@ -490,7 +514,14 @@ export function ExperiencesFeature() {
           fill
           priority
           sizes="(max-width: 768px) 100vw, 42vw"
-          className="object-cover"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${nightMode ? "opacity-0" : "opacity-100"}`}
+        />
+        <Image
+          src={experience.mainImage.replace("-D.jpg", "-N.jpg")}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 100vw, 42vw"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${nightMode ? "opacity-100" : "opacity-0"}`}
         />
       </div>
       <div className="grid content-start gap-5">
@@ -501,7 +532,14 @@ export function ExperiencesFeature() {
               alt="Ocean view from the property"
               fill
               sizes="(max-width: 768px) 48vw, 27vw"
-              className="object-cover"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${nightMode ? "opacity-0" : "opacity-100"}`}
+            />
+            <Image
+              src={experience.leftImage.replace("-D.jpg", "-N.jpg")}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 48vw, 27vw"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${nightMode ? "opacity-100" : "opacity-0"}`}
             />
           </div>
           <div className="relative aspect-[1.12] overflow-hidden bg-sand">
@@ -510,7 +548,14 @@ export function ExperiencesFeature() {
               alt="Green garden grounds at the property"
               fill
               sizes="(max-width: 768px) 48vw, 27vw"
-              className="object-cover"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${nightMode ? "opacity-0" : "opacity-100"}`}
+            />
+            <Image
+              src={experience.rightImage.replace("-D.jpg", "-N.jpg")}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 48vw, 27vw"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1200 ease-in-out ${nightMode ? "opacity-100" : "opacity-0"}`}
             />
           </div>
         </div>
