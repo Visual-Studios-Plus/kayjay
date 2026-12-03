@@ -134,12 +134,6 @@ export default function HomePage() {
               <ExperiencesFeature />
             </div>
 
-            <div data-reveal className="mx-auto mt-8 flex max-w-[1100px] items-center justify-end gap-4">
-              <Link href="/booking" className="btn-quiet">
-                Plan your stay
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
           </div>
         </section>
 
