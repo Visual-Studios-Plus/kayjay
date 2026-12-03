@@ -312,8 +312,8 @@ export function BookingFlow({
   }
 
   return (
-    <div id="booking-flow" className="scroll-mt-24">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+    <div id="booking-flow" className="scroll-mt-20 md:scroll-mt-28">
+      <div className="container-x">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12 xl:gap-20">
           <div>
             <Stepper

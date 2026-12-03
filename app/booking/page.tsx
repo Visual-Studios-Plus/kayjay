@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { connection } from "next/server";
 import { BookingFlow } from "@/components/booking/booking-flow";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -28,6 +29,7 @@ function first(value: string | string[] | undefined) {
 export default async function BookingPage({
   searchParams,
 }: PageProps<"/booking">) {
+  await connection();
   const params = await searchParams;
   const defaults = getDefaultStay();
   const today = toISO(new Date());
@@ -52,9 +54,9 @@ export default async function BookingPage({
     <>
       <SiteHeader variant="solid" />
 
-      <main>
+      <main className="pt-[55px] md:pt-[84px]">
         <section className="border-b border-ink/10">
-          <div className="container-x grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-16">
+          <div className="container-x grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
             <div>
               <p className="eyebrow text-pink">Reservations · Beach Front</p>
               <h1 className="display mt-5 text-[clamp(3rem,6.2vw,5.5rem)]">
@@ -73,7 +75,7 @@ export default async function BookingPage({
               </ul>
             </div>
 
-            <div className="relative hidden h-[250px] overflow-hidden border border-ink/10 lg:block">
+            <div className="relative hidden h-[340px] overflow-hidden border border-ink/10 lg:block">
               <Image
                 src="/images/ocean.jpg"
                 alt="The Indian Ocean seen from the KayJay Beach Front shoreline"
