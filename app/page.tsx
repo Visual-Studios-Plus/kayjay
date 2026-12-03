@@ -43,7 +43,7 @@ export default function HomePage() {
             </h1>
             <Link
               href="/booking"
-              className="animate-rise group mt-10 inline-flex h-[74px] w-[260px] items-center justify-center gap-4 rounded-[50%] border border-cream/65 text-[12px] font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-[2px] transition-colors duration-300 hover:bg-cream hover:text-ink md:mt-12"
+              className="animate-rise group mt-10 inline-flex h-[74px] w-[260px] items-center justify-center gap-4 rounded-[50%] border border-cream/65 text-[12px] font-medium uppercase tracking-[0.16em] text-cream transition-colors duration-300 hover:bg-cream hover:text-ink md:mt-12"
               style={{ animationDelay: "300ms" }}
             >
               Find your room

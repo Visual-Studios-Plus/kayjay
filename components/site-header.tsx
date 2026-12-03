@@ -18,7 +18,39 @@ export function SiteHeader({
   variant?: "overlay" | "solid";
 }) {
   const [open, setOpen] = useState(false);
+  const [scrollMode, setScrollMode] = useState<"hero" | "light" | "dark">("hero");
   const overlay = variant === "overlay";
+
+  useEffect(() => {
+    const syncHeaderTheme = () => {
+      const hero = document.querySelector<HTMLElement>("#hero");
+      const heroBottom = hero?.getBoundingClientRect().bottom ?? 0;
+
+      if (heroBottom > 108) {
+        setScrollMode("hero");
+      } else if (document.body.classList.contains("scroll-dark")) {
+        setScrollMode("dark");
+      } else {
+        setScrollMode("light");
+      }
+    };
+
+    syncHeaderTheme();
+    window.addEventListener("scroll", syncHeaderTheme, { passive: true });
+    window.addEventListener("resize", syncHeaderTheme);
+
+    const observer = new MutationObserver(syncHeaderTheme);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => {
+      window.removeEventListener("scroll", syncHeaderTheme);
+      window.removeEventListener("resize", syncHeaderTheme);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -37,11 +69,13 @@ export function SiteHeader({
   return (
     <>
       <header
-        className={
-          overlay
-            ? "absolute inset-x-0 top-0 z-40 text-cream"
-            : "sticky top-0 z-40 border-b border-ink/10 bg-cream/90 text-ink backdrop-blur-md"
-        }
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
+          scrollMode === "hero"
+            ? "text-cream"
+            : scrollMode === "dark"
+              ? "bg-ink/55 text-cream backdrop-blur-md"
+              : "border-b border-ink/10 bg-cream/90 text-ink backdrop-blur-md"
+        }`}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6 md:h-[108px]">
           <Logo
@@ -49,7 +83,7 @@ export function SiteHeader({
             className="-ml-0.5"
             showWordmark={false}
             wordmarkClassName={
-              overlay ? "text-cream/75" : "text-ink/60"
+              scrollMode === "light" ? "text-ink/60" : "text-cream/75"
             }
           />
 
@@ -62,7 +96,9 @@ export function SiteHeader({
                 key={link.href}
                 href={link.href}
                 className={`relative font-display text-[15px] tracking-[0.01em] after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full ${
-                  overlay ? "text-cream/90 hover:text-cream" : "text-ink hover:text-pink"
+                  scrollMode === "light"
+                    ? "text-ink hover:text-pink"
+                    : "text-cream/90 hover:text-cream"
                 }`}
               >
                 {link.label}
@@ -73,7 +109,7 @@ export function SiteHeader({
           <div className="flex items-center gap-6">
             <span
               className={`hidden font-display text-[11px] tracking-[0.12em] xl:inline ${
-                overlay ? "text-cream/80" : "text-muted"
+                scrollMode === "light" ? "text-muted" : "text-cream/80"
               }`}
             >
               LKR&nbsp;&nbsp;/&nbsp;&nbsp;EN
@@ -91,7 +127,7 @@ export function SiteHeader({
               aria-label="Open menu"
               aria-expanded={open}
               className={`group flex h-10 w-10 flex-col items-center justify-center gap-[6px] lg:hidden ${
-                overlay ? "text-cream" : "text-ink"
+                scrollMode === "light" ? "text-ink" : "text-cream"
               }`}
             >
               <span className="h-px w-6 bg-current transition-transform duration-300 group-hover:translate-x-0.5" />
