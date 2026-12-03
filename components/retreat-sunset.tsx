@@ -60,12 +60,14 @@ export function RetreatSunset() {
       const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
 
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      el.style.opacity = "1";
+      el.style.left = "0px";
+      el.style.right = "auto";
+      el.style.top = "0px";
       el.style.filter = `saturate(${1 + t * 0.8}) hue-rotate(${-t * 18}deg)`;
       // Waves darken steadily as the sun goes down
       if (wavesEl) {
         const d = startTime === null ? 0 : t;
-        wavesEl.style.filter = d > 0 ? `brightness(${1 - d * 0.72}) saturate(${1 - d * 0.3})` : "";
+        wavesEl.style.filter = d > 0 ? `brightness(${1 - d * 0.82}) saturate(${1 - d * 0.4})` : "";
       }
       // Night falls over the section once the sun touches the waves
       const touching = startTime !== null && (t >= 0.55 || y + size * 0.5 >= r.height - wavesH * 0.92);
@@ -127,8 +129,7 @@ export function RetreatSunset() {
       ref={ref}
       aria-hidden
       viewBox="0 0 400 400"
-      style={{ opacity: 0 }}
-      className="pointer-events-none absolute left-0 top-0 z-0 h-[150px] w-[150px] sm:h-[220px] sm:w-[220px] will-change-transform md:h-[320px] md:w-[320px]"
+      className="pointer-events-none absolute right-[4%] top-[8%] z-0 h-[150px] w-[150px] sm:h-[220px] sm:w-[220px] will-change-transform md:h-[320px] md:w-[320px]"
     >
       <defs>
         <radialGradient id="sunset-glow" cx="50%" cy="50%" r="50%">
