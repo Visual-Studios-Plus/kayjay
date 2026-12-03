@@ -204,7 +204,7 @@ export function RoomsCarousel() {
                       </div>
                       <Link
                         href={slide.href}
-                        className="hidden shrink-0 items-center gap-2 border border-cream/45 bg-ink/15 px-5 py-3 text-[10px] font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink md:inline-flex"
+                        className="group hidden h-[58px] w-[170px] shrink-0 items-center justify-center gap-3 rounded-[50%] border border-cream/65 text-[10px] font-medium uppercase tracking-[0.16em] text-cream transition-colors duration-300 hover:bg-cream hover:text-ink md:inline-flex"
                       >
                         View room
                         <ArrowUpRight className="h-3.5 w-3.5" />
