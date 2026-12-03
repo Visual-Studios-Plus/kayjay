@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
 
@@ -54,6 +55,49 @@ const EXPERIENCE_SLIDES = [
     href: "/booking",
   },
 ];
+
+// Soft, uneven blob corners that follow the pointer across a card
+const BLOB_REST = "28px";
+function warpCard(event: React.MouseEvent<HTMLDivElement>) {
+  const el = event.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (event.clientX - r.left) / r.width; // 0..1
+  const y = (event.clientY - r.top) / r.height;
+  el.style.transition = "clip-path 1100ms cubic-bezier(0.25,0.8,0.25,1)";
+  el.style.clipPath = blobPath(r.width, r.height, x, y, 1);
+  window.clearTimeout(Number(el.dataset.restTimer));
+}
+function restCard(event: React.MouseEvent<HTMLDivElement>) {
+  const el = event.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.clipPath = blobPath(r.width, r.height, 0.5, 0.5, 0);
+  // Hand back to plain rounded corners once it has eased flat
+  el.dataset.restTimer = String(
+    window.setTimeout(() => {
+      el.style.clipPath = "";
+      el.style.transition = "";
+    }, 1200),
+  );
+}
+
+/**
+ * A rounded rectangle whose sides bow inward near the pointer, as if the
+ * card were being pressed. `x`/`y` are 0..1 pointer positions.
+ */
+function blobPath(w: number, h: number, x: number, y: number, strength: number) {
+  const R = 28;
+  const max = Math.min(w, h) * 0.07 * strength;
+  // Each side dips in more the closer the pointer is to it
+  const near = (d: number) => Math.max(0, 1 - d * 2) ** 1.5;
+  const top = max * near(y);
+  const bottom = max * near(1 - y);
+  const left = max * near(x);
+  const right = max * near(1 - x);
+  const px = R + (w - 2 * R) * x;
+  const py = R + (h - 2 * R) * y;
+  const f = (n: number) => n.toFixed(1);
+  return `path("M ${R} 0 Q ${f(px)} ${f(top * 2)} ${f(w - R)} 0 Q ${w} 0 ${w} ${R} Q ${f(w - right * 2)} ${f(py)} ${w} ${f(h - R)} Q ${w} ${h} ${f(w - R)} ${h} Q ${f(px)} ${f(h - bottom * 2)} ${R} ${h} Q 0 ${h} 0 ${f(h - R)} Q ${f(left * 2)} ${f(py)} 0 ${R} Q 0 0 ${R} 0 Z")`;
+}
 
 export function RoomsCarousel() {
   const [index, setIndex] = useState(0);
@@ -166,6 +210,9 @@ export function RoomsCarousel() {
                     : "h-[320px] w-[72vw] scale-100 opacity-80 sm:h-[410px] sm:w-[66vw] md:h-[465px] md:w-[66vw] md:max-w-[1025px]"
                 }`}
                 aria-hidden={!active}
+                style={{ borderRadius: BLOB_REST }}
+                onMouseMove={warpCard}
+                onMouseLeave={restCard}
               >
                 <Image
                   src={slide.mainImage}
