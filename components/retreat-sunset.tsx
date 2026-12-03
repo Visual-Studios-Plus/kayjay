@@ -26,6 +26,8 @@ export function RetreatSunset() {
     });
     const applyNight = (on: boolean) => {
       section.style.backgroundColor = on ? "#171915" : "";
+      el.style.transition = "opacity 1.2s ease-in-out";
+      el.style.opacity = on ? "0" : "1";
       imgs.forEach((n) => (n.style.filter = on ? "brightness(0) invert(0.92)" : ""));
       texts.forEach((n) => (n.style.color = on ? "rgb(248 244 234 / 0.72)" : ""));
       const sky = section.querySelector<HTMLElement>("[data-night-sky]");

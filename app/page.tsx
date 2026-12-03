@@ -77,10 +77,10 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[210px] overflow-hidden sm:h-[340px] md:h-[460px]"
           >
             <svg className="wave-layer wave-slow absolute bottom-0 h-full w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none">
-              <path d="M0 60 C 240 10 480 10 720 60 S 1200 110 1440 60 S 1920 10 2160 60 S 2640 110 2880 60 V400 H0Z" fill="#9fc3c4" opacity="0.6" />
+              <path d="M0 60 C 240 10 480 10 720 60 S 1200 110 1440 60 S 1920 10 2160 60 S 2640 110 2880 60 V400 H0Z" fill="#c3d5d0" />
             </svg>
             <svg className="wave-layer wave-mid absolute bottom-0 h-[72%] w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none">
-              <path d="M0 60 C 180 120 540 0 720 60 S 1260 120 1440 60 S 1980 0 2160 60 S 2700 120 2880 60 V400 H0Z" fill="#5f9ea3" opacity="0.85" />
+              <path d="M0 60 C 180 120 540 0 720 60 S 1260 120 1440 60 S 1980 0 2160 60 S 2700 120 2880 60 V400 H0Z" fill="#6fa5a7" />
             </svg>
             <svg className="wave-layer wave-fast absolute bottom-0 h-[45%] w-[200%]" viewBox="0 0 2880 400" preserveAspectRatio="none">
               <path d="M0 70 C 300 10 420 130 720 70 S 1140 10 1440 70 S 1860 130 2160 70 S 2580 10 2880 70 V400 H0Z" fill="#2f6f78" />
