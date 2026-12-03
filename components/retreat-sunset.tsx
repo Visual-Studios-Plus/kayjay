@@ -72,7 +72,14 @@ export function RetreatSunset() {
         wavesEl.style.filter = d > 0 ? `brightness(${1 - d * 0.82}) saturate(${1 - d * 0.4})` : "";
       }
       // Night falls over the section once the sun touches the waves
-      const touching = startTime !== null && (t >= 0.55 || y + size * 0.5 >= r.height - wavesH * 0.92);
+      const touching = startTime !== null && (t >= 0.9 || y + size * 0.5 >= r.height - wavesH * 0.6);
+      // Sky colours: gold → orange → purple as the sun goes down
+      const skyEl = section.querySelector<HTMLElement>("[data-sunset-sky]");
+      if (skyEl) {
+        const [top, bottom, a] = skyAt(startTime === null ? 0 : t);
+        skyEl.style.background = `linear-gradient(to bottom, ${top}, ${bottom})`;
+        skyEl.style.opacity = touching ? "0" : String(a);
+      }
       if (touching !== isNight) {
         isNight = touching;
         section.classList.toggle("retreat-night", touching);
@@ -127,6 +134,13 @@ export function RetreatSunset() {
   }, []);
 
   return (
+    <>
+    <div
+      data-sunset-sky
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-0"
+      style={{ opacity: 0, transition: "opacity 2.4s ease-in-out" }}
+    />
     <svg
       ref={ref}
       aria-hidden
@@ -147,7 +161,36 @@ export function RetreatSunset() {
       <circle cx="200" cy="200" r="200" fill="url(#sunset-glow)" />
       <circle cx="200" cy="200" r="95" fill="url(#sunset-disc)" />
     </svg>
+    </>
   );
+}
+
+// [t, top colour, horizon colour, opacity]
+const SKY: [number, string, string, number][] = [
+  [0, "#f8f4ea", "#f8f4ea", 0],
+  [0.25, "#f7dc9a", "#fbe9bd", 0.9],
+  [0.5, "#ee9a63", "#f8bb6c", 1],
+  [0.72, "#8a5a9c", "#ea8466", 1],
+  [1, "#2c2645", "#7b4c70", 1],
+];
+
+function mix(a: string, b: string, k: number) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * k)).join(" ")})`;
+}
+
+function skyAt(t: number): [string, string, number] {
+  for (let i = 1; i < SKY.length; i++) {
+    const [t1, top1, bot1, a1] = SKY[i];
+    const [t0, top0, bot0, a0] = SKY[i - 1];
+    if (t <= t1) {
+      const k = (t - t0) / (t1 - t0);
+      return [mix(top0, top1, k), mix(bot0, bot1, k), a0 + (a1 - a0) * k];
+    }
+  }
+  const last = SKY[SKY.length - 1];
+  return [last[1], last[2], last[3]];
 }
 
 // Deterministic pseudo-random so server and client render the same stars
