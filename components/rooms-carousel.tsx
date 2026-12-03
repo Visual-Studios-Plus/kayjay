@@ -282,7 +282,7 @@ export function RoomsCarousel() {
               type="button"
               onClick={() => goTo(index - 1)}
               aria-label="Previous room"
-              className="pointer-events-auto flex h-11 w-11 items-center justify-center border border-cream/50 bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-14 sm:w-14"
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-cream/50 bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-14 sm:w-14"
             >
               <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
@@ -290,7 +290,7 @@ export function RoomsCarousel() {
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label="Next room"
-              className="pointer-events-auto flex h-11 w-11 items-center justify-center border border-cream/50 bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-14 sm:w-14"
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-cream/50 bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink sm:h-14 sm:w-14"
             >
               <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
