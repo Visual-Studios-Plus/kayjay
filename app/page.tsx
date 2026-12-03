@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { RetreatNightSky, RetreatSunset } from "@/components/retreat-sunset";
+import { DayTimeline } from "@/components/day-timeline";
 import { Logo } from "@/components/logo";
 import { RoomsCarousel, ExperiencesFeature } from "@/components/rooms-carousel";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -87,6 +88,8 @@ export default function HomePage() {
             </svg>
           </div>
         </section>
+
+        <DayTimeline />
 
         {/* Rooms */}
         <section
