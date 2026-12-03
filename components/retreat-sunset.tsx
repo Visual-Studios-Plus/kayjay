@@ -31,7 +31,7 @@ export function RetreatSunset() {
       const sky = section.querySelector<HTMLElement>("[data-night-sky]");
       if (sky) sky.style.opacity = on ? "1" : "0";
     };
-    const DURATION = 9000; // ms for a full sunset
+    const DURATION = 6000; // ms for a full sunset
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const update = (now: number) => {
@@ -60,6 +60,7 @@ export function RetreatSunset() {
       const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
 
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      el.style.opacity = "1";
       el.style.filter = `saturate(${1 + t * 0.8}) hue-rotate(${-t * 18}deg)`;
       // Waves darken steadily as the sun goes down
       if (wavesEl) {
@@ -79,7 +80,7 @@ export function RetreatSunset() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    schedule();
+    update(performance.now());
 
     // Start the sunset once the section fills most of the screen; reset back
     // to day when you scroll up above it (or past it), so it plays again
@@ -126,6 +127,7 @@ export function RetreatSunset() {
       ref={ref}
       aria-hidden
       viewBox="0 0 400 400"
+      style={{ opacity: 0 }}
       className="pointer-events-none absolute left-0 top-0 z-0 h-[150px] w-[150px] sm:h-[220px] sm:w-[220px] will-change-transform md:h-[320px] md:w-[320px]"
     >
       <defs>
