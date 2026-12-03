@@ -18,7 +18,7 @@ export function ScrollThemeController() {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const duration = reduceMotion ? 0.01 : 1.25;
+    const duration = reduceMotion ? 0.01 : 2.6;
     const heroImage = document.querySelector<HTMLElement>(
       "[data-hero-parallax]",
     );
@@ -41,30 +41,18 @@ export function ScrollThemeController() {
           )
         : null;
 
+    // Evening sky: cream → peach → coral → rose → violet → indigo → night
+    const dusk = ["#f6d9b8", "#f2a98a", "#d97a86", "#9a6a9e", "#4f4a7a", "#262a3f"];
+    const evening = (from: string) => ({
+      keyframes: { backgroundColor: [from, ...dusk, "#171915"], easeEach: "sine.inOut" },
+      duration,
+      ease: "none",
+      immediateRender: false,
+    });
     const theme = gsap
       .timeline({ paused: true })
-      .fromTo(
-        creamSurfaces,
-        { backgroundColor: "#f8f4ea" },
-        {
-          backgroundColor: "#171915",
-          duration,
-          ease: "power2.inOut",
-          immediateRender: false,
-        },
-        0,
-      )
-      .fromTo(
-        sandSurfaces,
-        { backgroundColor: "#efe7d8" },
-        {
-          backgroundColor: "#171915",
-          duration,
-          ease: "power2.inOut",
-          immediateRender: false,
-        },
-        0,
-      );
+      .to(creamSurfaces, evening("#f8f4ea"), 0)
+      .to(sandSurfaces, evening("#efe7d8"), 0);
 
     let targetIsDark: boolean | null = null;
 

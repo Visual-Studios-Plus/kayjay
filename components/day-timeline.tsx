@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { HorizontalPin } from "@/components/horizontal-pin";
+import { TimelineLine } from "@/components/timeline-line";
 
 type Stop = {
   time: string;
@@ -209,51 +209,87 @@ function StopCard({ stop, index }: { stop: Stop; index: number }) {
         </div>
       </div>
 
-      {/* Handwritten note */}
-      <p
-        className="relative mt-14 flex items-center gap-1 whitespace-nowrap font-display italic text-[22px] leading-none text-pink"
-      >
-        <Arrow className="h-6 w-9 -scale-y-100 text-pink/70" />
-        {stop.note}
-      </p>
     </article>
   );
 }
 
-/** "A day at KayJay" — check-in to bedtime, scrolling sideways like a scrapbook. */
+/** "A day at KayJay" — check-in to bedtime along a vertical timeline. */
 export function DayTimeline() {
   return (
-    <section id="your-day" className="relative overflow-hidden">
-      <HorizontalPin className="relative flex flex-col justify-center py-20 md:h-svh md:pb-6 md:pt-[128px] lg:pb-6">
+    <section id="your-day" className="relative overflow-hidden py-24 md:py-32">
+      <div className="container-x">
         {/* Heading */}
-        <div className="container-x flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div data-reveal="title">
-            <p className="font-display italic text-[40px] leading-[1.15] text-pink md:text-[52px]">a day</p>
-            <h2 className="display -mt-2 text-[clamp(2.6rem,6vw,5rem)] uppercase">At KayJay</h2>
-          </div>
+        <div data-reveal="title" className="text-center">
+          <p className="font-display text-[40px] italic leading-[1.15] text-pink md:text-[52px]">a day</p>
+          <h2 className="display -mt-1 text-[clamp(2.6rem,6vw,5rem)] uppercase">At KayJay</h2>
         </div>
 
-        {/* Track */}
-        <div className="mt-10 overflow-x-auto pb-6 [scrollbar-width:none] md:mt-6 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden">
-          <ol
-            data-track
-            className="relative flex w-max snap-x snap-mandatory items-center gap-16 px-6 py-16 md:px-10 lg:gap-28 lg:py-10 lg:pl-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))] md:pr-[25vw]"
-          >
-            {STOPS.map((stop, index) => (
-              <li
-                key={stop.title}
-                className={`relative snap-center ${index % 2 === 0 ? "md:-translate-y-10" : "md:translate-y-10"}`}
-              >
-                <StopCard stop={stop} index={index} />
-              </li>
-            ))}
-            <li aria-hidden className="relative flex items-center gap-3 pl-4">
-              <span className="h-2 w-2 rounded-full bg-ink" />
-              <span className="font-display italic text-[26px] text-pink">and again tomorrow…</span>
-            </li>
-          </ol>
+        {/* Lead-in line with a loop */}
+        <div aria-hidden className="relative mx-auto -mb-px mt-10 h-40 w-16 max-md:ml-[8px] max-md:mr-auto md:mt-14">
+          <svg viewBox="0 0 64 160" fill="none" className="absolute inset-0 h-full w-full max-md:-translate-x-[31px]">
+            <path
+              d="M32 0V70c0 12-8 24-18 22S4 78 14 72s18 10 18 26V160"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="text-ink"
+            />
+          </svg>
         </div>
-      </HorizontalPin>
+
+        {/* Timeline */}
+        <div className="relative">
+          <TimelineLine className="left-[8px] md:left-1/2 md:-translate-x-1/2" />
+
+          <ol className="relative space-y-20 md:space-y-28">
+            {STOPS.map((stop, index) => {
+              const cardLeft = index % 2 === 1;
+              return (
+                <li
+                  key={stop.title}
+                  className="relative grid grid-cols-[18px_1fr] items-center gap-x-6 md:grid-cols-[1fr_18px_1fr] md:gap-x-14"
+                >
+                  {/* Card */}
+                  <div
+                    className={`col-start-2 row-start-2 flex justify-start pb-10 md:row-start-1 md:pb-10 ${
+                      cardLeft ? "md:col-start-1 md:justify-end" : "md:col-start-3"
+                    }`}
+                  >
+                    <StopCard stop={stop} index={index} />
+                  </div>
+
+                  {/* Dot */}
+                  <span
+                    aria-hidden
+                    className="col-start-1 row-start-1 h-[14px] w-[14px] justify-self-center rounded-full border-2 border-ink bg-cream md:col-start-2"
+                  />
+
+                  {/* Time pill + note */}
+                  <div
+                    data-reveal
+                    className={`col-start-2 row-start-1 flex flex-col items-start ${
+                      cardLeft ? "md:col-start-3" : "md:col-start-1 md:items-end md:text-right"
+                    }`}
+                  >
+                    <span className="rounded-full border border-ink/70 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
+                      {stop.time}
+                    </span>
+                    <p className="mt-4 font-display text-[22px] italic leading-tight text-pink md:text-[26px]">
+                      {stop.note}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* End of the line */}
+          <div className="relative mt-20 flex flex-col items-start gap-3 pl-[34px] md:items-center md:pl-0">
+            <span aria-hidden className="absolute left-[2px] top-0 h-[14px] w-[14px] rounded-full bg-ink md:left-1/2 md:-translate-x-1/2" />
+            <p className="pt-8 font-display text-[26px] italic text-pink">and again tomorrow…</p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
