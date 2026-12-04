@@ -37,6 +37,7 @@ const STOPS: Stop[] = [
     text: "Keys, a cool towel and a glass of king coconut waiting at the door.",
     note: "first sip of the holiday",
     image: "/images/timeline/sematan-pool.jpg",
+    video: "/images/timeline/pool-evening.webm",
     alt: "A resort swimming pool surrounded by palm trees",
     tilt: "-rotate-3",
     icon: (
@@ -88,6 +89,7 @@ const STOPS: Stop[] = [
     text: "Fresh catch, island spice and candlelight on the terrace as the tide rolls in.",
     note: "save room for dessert",
     image: "/images/images/2-N.jpg",
+    video: "/images/timeline/roasting-fish.webm",
     alt: "Candlelit dinner tables on the terrace by the sea",
     tilt: "-rotate-2",
     icon: (
@@ -138,8 +140,11 @@ const side = (flip: boolean, value: string): React.CSSProperties =>
 
 function Photo({ src, alt = "", sizes, className = "" }: { src: string; alt?: string; sizes: string; className?: string }) {
   return (
-    <div className={`relative h-full w-full overflow-hidden rounded-[18px] bg-white shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)] transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:rotate-[-1.5deg] hover:scale-[1.04] ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+    // A frame cut from a strip of film: dark border with sprocket holes
+    <div className={`film h-full w-full transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:rotate-[-1.5deg] hover:scale-[1.04] ${className}`}>
+      <div className="relative h-full w-full overflow-hidden rounded-[2px]">
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      </div>
     </div>
   );
 }
@@ -151,12 +156,14 @@ function Collage({ stop, index, flip }: { stop: Stop; index: number; flip: boole
       {/* Main photo or clip */}
       <div className="absolute top-[12%] h-[58%] w-[64%]" style={{ ...side(flip, "0"), ...drift(10) }}>
         {stop.video ? (
-          <LazyVideo
-            src={stop.video}
-            poster={stop.image}
-            label={stop.alt}
-            className="h-full w-full rounded-[18px] object-cover shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)]"
-          />
+          <div className="film h-full w-full">
+            <LazyVideo
+              src={stop.video}
+              poster={stop.image}
+              label={stop.alt}
+              className="h-full w-full rounded-[2px] object-cover"
+            />
+          </div>
         ) : (
           <Photo src={stop.image} alt={stop.alt} sizes="(max-width: 768px) 60vw, 380px" />
         )}

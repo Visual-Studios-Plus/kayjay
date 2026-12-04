@@ -198,3 +198,26 @@ textarea.field {
 }
 
 
+
+/* Timeline photos as frames of a film strip */
+.film {
+  position: relative;
+  padding: 22px 7px;
+  border-radius: 4px;
+  background: #161513;
+  box-shadow: 0 22px 44px -26px rgba(23, 25, 21, 0.7);
+}
+.film::before,
+.film::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #efe7d8 0 9px, transparent 9px 21px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.film::before { top: 6px; }
+.film::after { bottom: 6px; }
