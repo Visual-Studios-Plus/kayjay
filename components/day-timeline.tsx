@@ -121,11 +121,11 @@ const T = "/images/timeline/";
 
 // Two extra photos and one round photo per step, for the collage
 const COLLAGE: { a: string; b: string; round: string }[] = [
-  { a: `${T}people-beach-relax.jpg`, b: "/images/grounds.jpg", round: "/images/pool.jpg" },
-  { a: `${T}people-deckchair.jpg`, b: "/images/images/5-DR.jpg", round: "/images/ocean.jpg" },
-  { a: `${T}people-sunset-chairs.jpg`, b: `${T}people-sunset-friends.jpg`, round: "/images/images/3-D.jpg" },
-  { a: `${T}people-couple-dinner.jpg`, b: `${T}people-friends-dinner.jpg`, round: "/images/images/2-D.jpg" },
-  { a: "/images/images/6-NR.jpg", b: "/images/images/5-NR.jpg", round: "/images/images/1-DR.jpg" },
+  { a: `${T}clip-pool-floating.mp4`, b: "/images/grounds.jpg", round: "/images/pool.jpg" },
+  { a: `${T}clip-sea-swim.mp4`, b: `${T}clip-beach-joy.mp4`, round: "/images/ocean.jpg" },
+  { a: `${T}clip-sunset-friends.mp4`, b: `${T}people-sunset-friends.jpg`, round: "/images/images/3-D.jpg" },
+  { a: `${T}clip-beach-cocktails.mp4`, b: `${T}people-friends-dinner.jpg`, round: "/images/images/2-D.jpg" },
+  { a: `${T}clip-sparklers.mp4`, b: "/images/images/5-NR.jpg", round: "/images/images/1-DR.jpg" },
 ];
 
 /** Drift a layer with the pointer; deeper layers move further. */
@@ -142,8 +142,13 @@ function Photo({ src, alt = "", sizes, className = "" }: { src: string; alt?: st
   return (
     // A frame cut from a strip of film: dark border with sprocket holes
     <div className={`film h-full w-full transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:rotate-[-1.5deg] hover:scale-[1.04] ${className}`}>
-      <div className="relative h-full w-full overflow-hidden rounded-[2px]">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      <div className="relative h-full w-full overflow-hidden rounded-[2px] bg-[#161513]">
+        {src.endsWith(".mp4") ? (
+          // Short 3-second clip of guests at the resort
+          <LazyVideo src={src} label={alt} seconds={3} className="h-full w-full object-cover" />
+        ) : (
+          <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        )}
       </div>
     </div>
   );

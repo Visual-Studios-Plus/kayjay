@@ -11,9 +11,12 @@ export function LazyVideo({
   poster,
   label,
   className = "",
+  seconds,
 }: {
   src: string;
-  poster: string;
+  poster?: string;
+  /** Loop only the first few seconds of the clip */
+  seconds?: number;
   label: string;
   className?: string;
 }) {
@@ -35,8 +38,15 @@ export function LazyVideo({
       { rootMargin: "200px 0px" },
     );
     io.observe(video);
-    return () => io.disconnect();
-  }, [src]);
+    const trim = () => {
+      if (seconds && video.currentTime >= seconds) video.currentTime = 0;
+    };
+    video.addEventListener("timeupdate", trim);
+    return () => {
+      io.disconnect();
+      video.removeEventListener("timeupdate", trim);
+    };
+  }, [src, seconds]);
 
   return (
     <video

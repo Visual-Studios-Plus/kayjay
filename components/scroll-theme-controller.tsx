@@ -67,10 +67,13 @@ export function ScrollThemeController() {
       const start =
         document.querySelector<HTMLElement>("#your-day ol > li:nth-child(2)") ??
         document.querySelector<HTMLElement>("#retreat");
-      const reserve = document.querySelector<HTMLElement>("#reserve");
-      if (!start || !reserve) return;
+      // Night is complete by the time the experiences section (and the moon) is in view
+      const end =
+        document.querySelector<HTMLElement>("#experiences") ??
+        document.querySelector<HTMLElement>("#reserve");
+      if (!start || !end) return;
       top = start.getBoundingClientRect().top + window.scrollY;
-      bottom = reserve.getBoundingClientRect().bottom + window.scrollY;
+      bottom = end.getBoundingClientRect().top + window.scrollY;
     };
 
     // Mood follows the scroll from the 4 pm timeline step down to the reserve section
