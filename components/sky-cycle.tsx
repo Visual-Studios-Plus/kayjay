@@ -49,16 +49,8 @@ export function SkyCycle() {
       const size = el.offsetWidth;
       const doc = (n: HTMLElement) => n.getBoundingClientRect().top + sy;
 
-      const start = doc(retreat) - vh * 0.3;
-      const roomsRect = rooms.getBoundingClientRect();
-      const darkAt = roomsRect.top + sy + roomsRect.height / 2 - vh / 2;
-      const isDark = document.body.classList.contains("scroll-dark");
-      const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
-      const ease = (t: number) => t * t * (3 - 2 * t);
 
       // Stays put; it simply turns from sun to moon when night falls
-      void darkAt;
-      void start;
       const x = vw * 0.8;
       const y = vh * 0.3;
 
@@ -103,6 +95,8 @@ export function SkyCycle() {
             height: star.size,
             boxShadow: star.size > 2 ? "0 0 6px rgba(248,244,234,0.8)" : undefined,
             animation: `kj-twinkle ${star.duration}s ease-in-out ${star.delay}s infinite`,
+            // Only twinkle at night, when the stars can be seen
+            animationPlayState: night ? "running" : "paused",
           }}
         />
       ))}

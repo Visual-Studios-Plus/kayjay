@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: {
+    // AVIF first (smallest), WebP as fallback
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

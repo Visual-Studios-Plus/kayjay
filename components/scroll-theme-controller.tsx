@@ -55,21 +55,34 @@ export function ScrollThemeController() {
       .to(sandSurfaces, evening("#efe7d8"), 0);
 
     let targetIsDark: boolean | null = null;
+    let top = 0;
+    let bottom = 1;
+    let lastProgress = -1;
+    let frame = 0;
 
-    // Mood follows the scroll from the 4 pm timeline step down to the reserve section
-    const updateTheme = () => {
+    // Measure where the mood starts and ends; only on load/resize/refresh,
+    // never on every scroll frame
+    const measure = () => {
       // Evening begins at the 4 pm step of the timeline (fallback: retreat)
       const start =
         document.querySelector<HTMLElement>("#your-day ol > li:nth-child(2)") ??
         document.querySelector<HTMLElement>("#retreat");
       const reserve = document.querySelector<HTMLElement>("#reserve");
       if (!start || !reserve) return;
+      top = start.getBoundingClientRect().top + window.scrollY;
+      bottom = reserve.getBoundingClientRect().bottom + window.scrollY;
+    };
 
-      const top = start.getBoundingClientRect().top + window.scrollY;
-      const bottom = reserve.getBoundingClientRect().bottom + window.scrollY;
+    // Mood follows the scroll from the 4 pm timeline step down to the reserve section
+    const updateTheme = () => {
+      frame = 0;
       const probe = window.scrollY + window.innerHeight * 0.5;
       const p = Math.min(Math.max((probe - top) / Math.max(bottom - top, 1), 0), 1);
-      theme.progress(p);
+      // Skip repaints for changes too small to see
+      if (Math.abs(p - lastProgress) > 0.002 || p === 0 || p === 1) {
+        if (p !== lastProgress) theme.progress(p);
+        lastProgress = p;
+      }
 
       const shouldBeDark = p >= 0.5;
       if (shouldBeDark === targetIsDark) return;
@@ -79,23 +92,31 @@ export function ScrollThemeController() {
         new CustomEvent("kayjay-theme-change", { detail: { dark: shouldBeDark } }),
       );
     };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(updateTheme);
+    };
+    const remeasure = () => {
+      measure();
+      schedule();
+    };
 
     const trigger = ScrollTrigger.create({
       trigger: "#retreat",
       start: "top top",
       endTrigger: "#reserve",
       end: "bottom bottom",
-      onUpdate: updateTheme,
-      onRefresh: updateTheme,
+      onRefresh: remeasure,
     });
 
-    window.addEventListener("scroll", updateTheme, { passive: true });
-    window.addEventListener("resize", updateTheme);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", remeasure);
+    measure();
     updateTheme();
 
     return () => {
-      window.removeEventListener("scroll", updateTheme);
-      window.removeEventListener("resize", updateTheme);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", remeasure);
       trigger.kill();
       heroParallax?.scrollTrigger?.kill();
       heroParallax?.kill();

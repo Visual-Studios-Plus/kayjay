@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { ParallaxGroup } from "@/components/parallax-group";
+import { LazyVideo } from "@/components/lazy-video";
 import { TimelineLine } from "@/components/timeline-line";
 import type React from "react";
 import type { ReactNode } from "react";
@@ -9,8 +11,6 @@ type Stop = {
   title: string;
   text: string;
   note: string;
-  /** A hand-drawn doodle shown beside the note. */
-  doodle: ReactNode;
   image: string;
   /** Optional looping clip; the image is its poster. */
   video?: string;
@@ -36,16 +36,6 @@ const STOPS: Stop[] = [
     title: "Check in & welcome drink",
     text: "Keys, a cool towel and a glass of king coconut waiting at the door.",
     note: "first sip of the holiday",
-    doodle: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
-        {/* cocktail with umbrella */}
-        <path d="M30 40h44L56 66v26M44 92h24" />
-        <path d="M34 46h36" opacity=".5" />
-        <path d="M58 40c4-16 20-24 36-20-6 2-10 6-12 12-4-4-10-4-14 0-2-4-6-6-10-8" />
-        <path d="M70 26 60 46" />
-        <circle cx="38" cy="36" r="5" />
-      </svg>
-    ),
     image: "/images/timeline/sematan-pool.jpg",
     alt: "A resort swimming pool surrounded by palm trees",
     tilt: "-rotate-3",
@@ -62,15 +52,6 @@ const STOPS: Stop[] = [
     title: "An afternoon on the beach",
     text: "Warm sand, an easy swim and the Indian Ocean just beyond the garden.",
     note: "toes in the sand",
-    doodle: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
-        {/* beach umbrella and deck chair */}
-        <path d="M20 50C26 24 70 14 92 34 80 30 70 34 64 42 58 34 46 32 38 40 32 36 24 40 20 50Z" />
-        <path d="M58 30 40 100" />
-        <path d="M62 100l12-26h22l-8 26M70 86h22" />
-        <path d="M10 104c14-4 26 4 40 0s26-4 40 0 20 2 26 0" opacity=".6" />
-      </svg>
-    ),
     image: "/images/timeline/mal-pool-beach.jpg",
     video: "/images/timeline/beach-waves.webm",
     alt: "A quiet tropical beach with clear water",
@@ -89,15 +70,6 @@ const STOPS: Stop[] = [
     title: "Sunset by the pool",
     text: "A cocktail in hand as the sky turns gold, then pink, over the water.",
     note: "best seat in the house",
-    doodle: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
-        {/* palm tree and setting sun */}
-        <circle cx="84" cy="74" r="14" />
-        <path d="M60 88h56M66 96h44" opacity=".6" />
-        <path d="M40 104c2-24 0-46-6-64" />
-        <path d="M34 40c-10-8-24-6-30 2 10-2 18 0 24 6M34 40c4-12 16-18 28-14-10 2-16 8-20 16M34 40c12-4 24 2 28 12-8-6-18-6-26-2M34 40c-4 10-14 16-24 14 8-4 14-10 16-18" />
-      </svg>
-    ),
     image: "/images/timeline/tropical-beach-sunset.jpg",
     video: "/images/timeline/sunset-timelapse.webm",
     alt: "The sun setting over a tropical beach",
@@ -115,16 +87,6 @@ const STOPS: Stop[] = [
     title: "Dinner by the sea",
     text: "Fresh catch, island spice and candlelight on the terrace as the tide rolls in.",
     note: "save room for dessert",
-    doodle: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
-        {/* candle, plate and fish */}
-        <path d="M30 52v40h14V52z" />
-        <path d="M37 52v-6M37 30c-6 6-6 12 0 14 6-2 6-8 0-14Z" />
-        <ellipse cx="80" cy="84" rx="30" ry="9" />
-        <path d="M62 76c8-10 24-10 32 0-8 8-24 8-32 0ZM94 76l10-6v12z" />
-        <circle cx="70" cy="75" r="1.5" fill="currentColor" />
-      </svg>
-    ),
     image: "/images/images/2-N.jpg",
     alt: "Candlelit dinner tables on the terrace by the sea",
     tilt: "-rotate-2",
@@ -141,15 +103,6 @@ const STOPS: Stop[] = [
     title: "Sleep to the sound of waves",
     text: "Crisp linen, a sea breeze and nothing on tomorrow's list but more of the same.",
     note: "goodnight, sea",
-    doodle: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
-        {/* moon, stars and gentle waves */}
-        <path d="M70 20a26 26 0 1 0 26 34 20 20 0 0 1-26-34Z" />
-        <path d="M30 30v8M26 34h8M98 24v6M95 27h6M24 62v6M21 65h6" />
-        <path d="M10 92c10-6 20 6 30 0s20-6 30 0 20 6 30 0 14-4 16 0" />
-        <path d="M18 104c10-6 20 6 30 0s20-6 30 0 20 6 30 0" opacity=".6" />
-      </svg>
-    ),
     image: "/images/images/1-NR.jpg",
     video: "/images/timeline/night-waves.webm",
     alt: "A softly lit room at night",
@@ -173,13 +126,19 @@ const COLLAGE: { a: string; b: string; round: string }[] = [
   { a: "/images/images/6-NR.jpg", b: "/images/images/5-NR.jpg", round: "/images/images/1-DR.jpg" },
 ];
 
+/** Drift a layer with the pointer; deeper layers move further. */
+const drift = (depth: number): React.CSSProperties => ({
+  transform: `translate3d(calc(var(--mx, 0) * ${depth}px), calc(var(--my, 0) * ${depth}px), 0)`,
+  transition: "transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1)",
+});
+
 /** Mirror a horizontal position when the collage sits on the right. */
 const side = (flip: boolean, value: string): React.CSSProperties =>
   flip ? { right: value } : { left: value };
 
 function Photo({ src, alt = "", sizes, className = "" }: { src: string; alt?: string; sizes: string; className?: string }) {
   return (
-    <div className={`relative h-full w-full overflow-hidden bg-white shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)] ${className}`}>
+    <div className={`relative h-full w-full overflow-hidden rounded-[18px] bg-white shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)] transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:rotate-[-1.5deg] hover:scale-[1.04] ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
     </div>
   );
@@ -188,20 +147,15 @@ function Photo({ src, alt = "", sizes, className = "" }: { src: string; alt?: st
 function Collage({ stop, index, flip }: { stop: Stop; index: number; flip: boolean }) {
   const extra = COLLAGE[index % COLLAGE.length];
   return (
-    <div data-reveal className="relative h-[360px] w-full sm:h-[440px] md:h-[480px]">
+    <ParallaxGroup className="relative h-[360px] w-full sm:h-[440px] md:h-[480px]">
       {/* Main photo or clip */}
-      <div className="absolute top-[12%] h-[58%] w-[64%]" style={side(flip, "0")}>
+      <div className="absolute top-[12%] h-[58%] w-[64%]" style={{ ...side(flip, "0"), ...drift(10) }}>
         {stop.video ? (
-          <video
+          <LazyVideo
             src={stop.video}
             poster={stop.image}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={stop.alt}
-            className="h-full w-full object-cover shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)]"
+            label={stop.alt}
+            className="h-full w-full rounded-[18px] object-cover shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)]"
           />
         ) : (
           <Photo src={stop.image} alt={stop.alt} sizes="(max-width: 768px) 60vw, 380px" />
@@ -209,24 +163,24 @@ function Collage({ stop, index, flip }: { stop: Stop; index: number; flip: boole
       </div>
 
       {/* Two overlapping snapshots */}
-      <div className="absolute top-0 h-[40%] w-[38%]" style={side(flip, "60%")}>
+      <div className="absolute top-0 h-[40%] w-[38%]" style={{ ...side(flip, "60%"), ...drift(-22) }}>
         <Photo src={extra.a} sizes="240px" />
       </div>
-      <div className="absolute bottom-[4%] h-[38%] w-[36%]" style={side(flip, "62%")}>
+      <div className="absolute bottom-[4%] h-[38%] w-[36%]" style={{ ...side(flip, "62%"), ...drift(18) }}>
         <Photo src={extra.b} sizes="230px" />
       </div>
 
       {/* Round photo with a dotted ring */}
       <div
         className="absolute bottom-0 h-[150px] w-[150px] rounded-full border-2 border-dotted border-[#9b6a5a] p-[6px] md:h-[180px] md:w-[180px]"
-        style={side(flip, "30%")}
+        style={{ ...side(flip, "30%"), ...drift(-30) }}
       >
         <div className="relative h-full w-full overflow-hidden rounded-full bg-white">
           <Image src={extra.round} alt="" fill sizes="180px" className="object-cover" />
         </div>
       </div>
 
-    </div>
+    </ParallaxGroup>
   );
 }
 

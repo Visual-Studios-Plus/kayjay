@@ -25,15 +25,15 @@ export default function HomePage() {
           className="relative flex h-svh max-h-[1080px] min-h-[720px] items-center overflow-hidden"
         >
           <Image
-            src="/images/hero-cove.jpg"
-            alt="Turquoise water, moored boats and overhanging palms on the KayJay Beach Front shoreline"
+            src="/images/rktkn-ssOtyGE8CyE-unsplash.jpg"
+            alt="A turquoise pool with wicker chairs and white umbrellas under tall palms by the sea"
             fill
             priority
             sizes="100vw"
             data-hero-parallax
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/10 to-ink/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/15 to-ink/40" />
 
           <div className="container-x relative z-10 flex flex-col items-center text-center text-cream">
             <h1 className="display animate-rise text-[clamp(3.6rem,9.2vw,8.25rem)]">
@@ -89,10 +89,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div data-reveal className="mx-auto mt-8 flex max-w-[1100px] flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-[12px] uppercase tracking-[0.2em] text-muted">
-                Eight rooms · From LKR 18,000 a night
-              </p>
+            <div data-reveal className="mx-auto mt-8 flex max-w-[1100px] flex-col items-center justify-center gap-4 sm:flex-row">
               <Link href="/booking" className="btn-quiet">
                 View rooms &amp; rates
                 <ArrowUpRight className="h-3.5 w-3.5" />
