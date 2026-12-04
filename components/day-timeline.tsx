@@ -1,6 +1,7 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { TimelineLine } from "@/components/timeline-line";
+import type React from "react";
+import type { ReactNode } from "react";
 
 type Stop = {
   time: string;
@@ -8,7 +9,11 @@ type Stop = {
   title: string;
   text: string;
   note: string;
+  /** A hand-drawn doodle shown beside the note. */
+  doodle: ReactNode;
   image: string;
+  /** Optional looping clip; the image is its poster. */
+  video?: string;
   alt: string;
   icon: ReactNode;
   tilt: string;
@@ -31,8 +36,18 @@ const STOPS: Stop[] = [
     title: "Check in & welcome drink",
     text: "Keys, a cool towel and a glass of king coconut waiting at the door.",
     note: "first sip of the holiday",
-    image: "/images/pool.jpg",
-    alt: "The sunlit pool and terrace at KayJay Beach Front",
+    doodle: (
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
+        {/* cocktail with umbrella */}
+        <path d="M30 40h44L56 66v26M44 92h24" />
+        <path d="M34 46h36" opacity=".5" />
+        <path d="M58 40c4-16 20-24 36-20-6 2-10 6-12 12-4-4-10-4-14 0-2-4-6-6-10-8" />
+        <path d="M70 26 60 46" />
+        <circle cx="38" cy="36" r="5" />
+      </svg>
+    ),
+    image: "/images/timeline/sematan-pool.jpg",
+    alt: "A resort swimming pool surrounded by palm trees",
     tilt: "-rotate-3",
     icon: (
       <svg {...iconProps}>
@@ -42,29 +57,23 @@ const STOPS: Stop[] = [
     ),
   },
   {
-    time: "3:00 pm",
-    label: "Settle",
-    title: "Settle into your room",
-    text: "Cool floors, fresh linen and a balcony with your first glimpse of the sea.",
-    note: "shoes off, finally",
-    image: "/images/room-luxury.jpg",
-    alt: "A calm, light-filled room at KayJay",
-    tilt: "rotate-2",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3M21 21v-3" />
-        <path d="M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
-      </svg>
-    ),
-  },
-  {
     time: "4:00 pm",
     label: "Unwind",
     title: "An afternoon on the beach",
     text: "Warm sand, an easy swim and the Indian Ocean just beyond the garden.",
     note: "toes in the sand",
-    image: "/images/ocean.jpg",
-    alt: "The Indian Ocean from the KayJay shoreline",
+    doodle: (
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
+        {/* beach umbrella and deck chair */}
+        <path d="M20 50C26 24 70 14 92 34 80 30 70 34 64 42 58 34 46 32 38 40 32 36 24 40 20 50Z" />
+        <path d="M58 30 40 100" />
+        <path d="M62 100l12-26h22l-8 26M70 86h22" />
+        <path d="M10 104c14-4 26 4 40 0s26-4 40 0 20 2 26 0" opacity=".6" />
+      </svg>
+    ),
+    image: "/images/timeline/mal-pool-beach.jpg",
+    video: "/images/timeline/beach-waves.webm",
+    alt: "A quiet tropical beach with clear water",
     tilt: "rotate-2",
     icon: (
       <svg {...iconProps}>
@@ -80,8 +89,18 @@ const STOPS: Stop[] = [
     title: "Sunset by the pool",
     text: "A cocktail in hand as the sky turns gold, then pink, over the water.",
     note: "best seat in the house",
-    image: "/images/images/3-D.jpg",
-    alt: "The pool terrace in the evening light",
+    doodle: (
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
+        {/* palm tree and setting sun */}
+        <circle cx="84" cy="74" r="14" />
+        <path d="M60 88h56M66 96h44" opacity=".6" />
+        <path d="M40 104c2-24 0-46-6-64" />
+        <path d="M34 40c-10-8-24-6-30 2 10-2 18 0 24 6M34 40c4-12 16-18 28-14-10 2-16 8-20 16M34 40c12-4 24 2 28 12-8-6-18-6-26-2M34 40c-4 10-14 16-24 14 8-4 14-10 16-18" />
+      </svg>
+    ),
+    image: "/images/timeline/tropical-beach-sunset.jpg",
+    video: "/images/timeline/sunset-timelapse.webm",
+    alt: "The sun setting over a tropical beach",
     tilt: "rotate-2",
     icon: (
       <svg {...iconProps}>
@@ -96,6 +115,16 @@ const STOPS: Stop[] = [
     title: "Dinner by the sea",
     text: "Fresh catch, island spice and candlelight on the terrace as the tide rolls in.",
     note: "save room for dessert",
+    doodle: (
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
+        {/* candle, plate and fish */}
+        <path d="M30 52v40h14V52z" />
+        <path d="M37 52v-6M37 30c-6 6-6 12 0 14 6-2 6-8 0-14Z" />
+        <ellipse cx="80" cy="84" rx="30" ry="9" />
+        <path d="M62 76c8-10 24-10 32 0-8 8-24 8-32 0ZM94 76l10-6v12z" />
+        <circle cx="70" cy="75" r="1.5" fill="currentColor" />
+      </svg>
+    ),
     image: "/images/images/2-N.jpg",
     alt: "Candlelit dinner tables on the terrace by the sea",
     tilt: "-rotate-2",
@@ -112,7 +141,17 @@ const STOPS: Stop[] = [
     title: "Sleep to the sound of waves",
     text: "Crisp linen, a sea breeze and nothing on tomorrow's list but more of the same.",
     note: "goodnight, sea",
+    doodle: (
+      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="h-full w-full">
+        {/* moon, stars and gentle waves */}
+        <path d="M70 20a26 26 0 1 0 26 34 20 20 0 0 1-26-34Z" />
+        <path d="M30 30v8M26 34h8M98 24v6M95 27h6M24 62v6M21 65h6" />
+        <path d="M10 92c10-6 20 6 30 0s20-6 30 0 20 6 30 0 14-4 16 0" />
+        <path d="M18 104c10-6 20 6 30 0s20-6 30 0 20 6 30 0" opacity=".6" />
+      </svg>
+    ),
     image: "/images/images/1-NR.jpg",
+    video: "/images/timeline/night-waves.webm",
     alt: "A softly lit room at night",
     tilt: "rotate-3",
     icon: (
@@ -121,102 +160,80 @@ const STOPS: Stop[] = [
       </svg>
     ),
   },
-  {
-    time: "8:00 am",
-    label: "Wake",
-    title: "Breakfast in the garden",
-    text: "Tropical fruit, hoppers and strong Ceylon tea under the palms.",
-    note: "one more cup?",
-    image: "/images/grounds.jpg",
-    alt: "The green garden grounds at KayJay",
-    tilt: "-rotate-3",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4Z" />
-        <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" />
-      </svg>
-    ),
-  },
-  {
-    time: "10:00 am",
-    label: "Swim",
-    title: "A slow morning swim",
-    text: "Lazy laps in the pool, then a sun lounger and a good book until lunch.",
-    note: "no plans, no rush",
-    image: "/images/images/7-D.jpg",
-    alt: "Sunlit outdoor space at KayJay",
-    tilt: "rotate-3",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5" />
-        <path d="M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8" />
-      </svg>
-    ),
-  },
 ];
 
-function Arrow({ className = "" }: { className?: string }) {
+const T = "/images/timeline/";
+
+// Two extra photos and one round photo per step, for the collage
+const COLLAGE: { a: string; b: string; round: string }[] = [
+  { a: `${T}people-beach-relax.jpg`, b: "/images/grounds.jpg", round: "/images/pool.jpg" },
+  { a: `${T}people-deckchair.jpg`, b: "/images/images/5-DR.jpg", round: "/images/ocean.jpg" },
+  { a: `${T}people-sunset-chairs.jpg`, b: `${T}people-sunset-friends.jpg`, round: "/images/images/3-D.jpg" },
+  { a: `${T}people-couple-dinner.jpg`, b: `${T}people-friends-dinner.jpg`, round: "/images/images/2-D.jpg" },
+  { a: "/images/images/6-NR.jpg", b: "/images/images/5-NR.jpg", round: "/images/images/1-DR.jpg" },
+];
+
+/** Mirror a horizontal position when the collage sits on the right. */
+const side = (flip: boolean, value: string): React.CSSProperties =>
+  flip ? { right: value } : { left: value };
+
+function Photo({ src, alt = "", sizes, className = "" }: { src: string; alt?: string; sizes: string; className?: string }) {
   return (
-    <svg viewBox="0 0 60 40" fill="none" className={className} aria-hidden>
-      <path
-        d="M3 6c14 2 30 10 42 26"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <path d="M38 31l7 2 1-7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
+    <div className={`relative h-full w-full overflow-hidden bg-white shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)] ${className}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+    </div>
   );
 }
 
-function StopCard({ stop, index }: { stop: Stop; index: number }) {
+function Collage({ stop, index, flip }: { stop: Stop; index: number; flip: boolean }) {
+  const extra = COLLAGE[index % COLLAGE.length];
   return (
-    <article
-      data-reveal
-      data-reveal-delay={String(index * 0.12)}
-      className="relative flex w-[270px] flex-col items-center sm:w-[300px]"
-    >
-      {/* Photo with floating info card */}
-      <div className="relative w-full max-w-[300px]">
-        <div
-          className={`relative aspect-[4/5] max-h-[40svh] mx-auto overflow-hidden rounded-[22px] bg-sand shadow-[0_24px_50px_-28px_rgba(23,25,21,0.55)] ring-[6px] ring-white ${stop.tilt} transition-transform duration-500 hover:rotate-0`}
-        >
-          <Image
-            src={stop.image}
-            alt={stop.alt}
-            fill
-            sizes="(max-width: 1024px) 80vw, 300px"
-            className="object-cover"
+    <div data-reveal className="relative h-[360px] w-full sm:h-[440px] md:h-[480px]">
+      {/* Main photo or clip */}
+      <div className="absolute top-[12%] h-[58%] w-[64%]" style={side(flip, "0")}>
+        {stop.video ? (
+          <video
+            src={stop.video}
+            poster={stop.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={stop.alt}
+            className="h-full w-full object-cover shadow-[0_18px_40px_-26px_rgba(23,25,21,0.6)]"
           />
-          <span className="absolute left-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[9px] font-medium uppercase tracking-[0.22em] text-ink backdrop-blur-sm">
-            {stop.time}
-          </span>
-        </div>
+        ) : (
+          <Photo src={stop.image} alt={stop.alt} sizes="(max-width: 768px) 60vw, 380px" />
+        )}
+      </div>
 
-        <div
-          className={`absolute -bottom-10 ${index % 2 === 0 ? "-right-4 sm:-right-8" : "-left-4 sm:-left-8"} w-[210px] rounded-[18px] bg-white/95 p-4 shadow-[0_18px_40px_-22px_rgba(23,25,21,0.45)] backdrop-blur-sm`}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-muted">
-              {String(index + 1).padStart(2, "0")} · {stop.label}
-            </span>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink/80">
-              {stop.icon}
-            </span>
-          </div>
-          <h3 className="mt-3 font-display text-[21px] leading-[1.05] text-ink">{stop.title}</h3>
-          <p className="mt-2 text-[11.5px] leading-[1.6] text-muted">{stop.text}</p>
+      {/* Two overlapping snapshots */}
+      <div className="absolute top-0 h-[40%] w-[38%]" style={side(flip, "60%")}>
+        <Photo src={extra.a} sizes="240px" />
+      </div>
+      <div className="absolute bottom-[4%] h-[38%] w-[36%]" style={side(flip, "62%")}>
+        <Photo src={extra.b} sizes="230px" />
+      </div>
+
+      {/* Round photo with a dotted ring */}
+      <div
+        className="absolute bottom-0 h-[150px] w-[150px] rounded-full border-2 border-dotted border-[#9b6a5a] p-[6px] md:h-[180px] md:w-[180px]"
+        style={side(flip, "30%")}
+      >
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-white">
+          <Image src={extra.round} alt="" fill sizes="180px" className="object-cover" />
         </div>
       </div>
 
-    </article>
+    </div>
   );
 }
 
-/** "A day at KayJay" — check-in to bedtime along a vertical timeline. */
+/** "A day at KayJay" — a scrapbook-style walk from check-in to bedtime. */
 export function DayTimeline() {
   return (
-    <section id="your-day" className="relative overflow-hidden py-24 md:py-32">
+    <section id="your-day" className="relative overflow-hidden pb-24 pt-8 md:pb-32 md:pt-10">
       <div className="container-x">
         {/* Heading */}
         <div data-reveal="title" className="text-center">
@@ -241,54 +258,50 @@ export function DayTimeline() {
         <div className="relative">
           <TimelineLine className="left-[8px] md:left-1/2 md:-translate-x-1/2" />
 
-          <ol className="relative space-y-20 md:space-y-28">
+          <ol className="relative space-y-24 pt-16 md:space-y-32">
             {STOPS.map((stop, index) => {
-              const cardLeft = index % 2 === 1;
+              const flip = index % 2 === 1;
               return (
                 <li
                   key={stop.title}
-                  className="relative grid grid-cols-[18px_1fr] items-center gap-x-6 md:grid-cols-[1fr_18px_1fr] md:gap-x-14"
+                  className="relative grid grid-cols-[18px_1fr] items-center gap-x-6 gap-y-10 md:grid-cols-[1fr_18px_1fr] md:gap-x-12"
                 >
-                  {/* Card */}
-                  <div
-                    className={`col-start-2 row-start-2 flex justify-start pb-10 md:row-start-1 md:pb-10 ${
-                      cardLeft ? "md:col-start-1 md:justify-end" : "md:col-start-3"
-                    }`}
-                  >
-                    <StopCard stop={stop} index={index} />
+                  {/* Collage */}
+                  <div className={`col-start-2 row-start-2 md:row-start-1 ${flip ? "md:col-start-3" : "md:col-start-1"}`}>
+                    <Collage stop={stop} index={index} flip={flip} />
                   </div>
 
-                  {/* Dot */}
+                  {/* Dot on the line */}
                   <span
                     aria-hidden
                     className="col-start-1 row-start-1 h-[14px] w-[14px] justify-self-center rounded-full border-2 border-ink bg-cream md:col-start-2"
                   />
 
-                  {/* Time pill + note */}
+                  {/* Text */}
                   <div
                     data-reveal
-                    className={`col-start-2 row-start-1 flex flex-col items-start ${
-                      cardLeft ? "md:col-start-3" : "md:col-start-1 md:items-end md:text-right"
-                    }`}
+                    className={`col-start-2 row-start-1 ${flip ? "md:col-start-1 md:text-right" : "md:col-start-3"}`}
                   >
-                    <span className="rounded-full border border-ink/70 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
+                    <span className="inline-block rounded-full border border-ink/60 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
                       {stop.time}
                     </span>
-                    <p className="mt-4 font-display text-[22px] italic leading-tight text-pink md:text-[26px]">
-                      {stop.note}
-                    </p>
+                    <h3 className="mt-5 font-display text-[30px] leading-[1.05] text-ink md:text-[38px]">{stop.title}</h3>
+                    <p className="mt-3 max-w-[360px] text-[14px] leading-[1.75] text-muted md:inline-block">{stop.text}</p>
+                    <p className="mt-4 font-display text-[22px] italic text-pink md:text-[26px]">{stop.note}</p>
                   </div>
                 </li>
               );
             })}
           </ol>
 
-          {/* End of the line */}
-          <div className="relative mt-20 flex flex-col items-start gap-3 pl-[34px] md:items-center md:pl-0">
+          {/* End of the line: the line stops at this dot */}
+          <div className="relative mt-20 h-[14px]">
             <span aria-hidden className="absolute left-[2px] top-0 h-[14px] w-[14px] rounded-full bg-ink md:left-1/2 md:-translate-x-1/2" />
-            <p className="pt-8 font-display text-[26px] italic text-pink">and again tomorrow…</p>
           </div>
         </div>
+        <p className="pl-[34px] pt-6 font-display text-[26px] italic text-pink md:pl-0 md:text-center">
+          and again tomorrow…
+        </p>
       </div>
     </section>
   );

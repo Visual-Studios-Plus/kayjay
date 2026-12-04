@@ -66,8 +66,7 @@ export default function HomePage() {
               coastal hideaway. Eight rooms, a sunlit pool and the Indian Ocean
               just beyond — a place to trade the everyday for easy, unhurried
               days.
-            </p>
-          </div>
+            </p>          </div>
 
 
         </section>

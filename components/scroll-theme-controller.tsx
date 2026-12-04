@@ -56,13 +56,16 @@ export function ScrollThemeController() {
 
     let targetIsDark: boolean | null = null;
 
-    // Mood follows the scroll from the retreat section down to the reserve section
+    // Mood follows the scroll from the 4 pm timeline step down to the reserve section
     const updateTheme = () => {
-      const retreat = document.querySelector<HTMLElement>("#retreat");
+      // Evening begins at the 4 pm step of the timeline (fallback: retreat)
+      const start =
+        document.querySelector<HTMLElement>("#your-day ol > li:nth-child(2)") ??
+        document.querySelector<HTMLElement>("#retreat");
       const reserve = document.querySelector<HTMLElement>("#reserve");
-      if (!retreat || !reserve) return;
+      if (!start || !reserve) return;
 
-      const top = retreat.getBoundingClientRect().top + window.scrollY;
+      const top = start.getBoundingClientRect().top + window.scrollY;
       const bottom = reserve.getBoundingClientRect().bottom + window.scrollY;
       const probe = window.scrollY + window.innerHeight * 0.5;
       const p = Math.min(Math.max((probe - top) / Math.max(bottom - top, 1), 0), 1);
