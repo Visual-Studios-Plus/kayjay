@@ -7,6 +7,19 @@ import { useEffect, useRef, useState } from "react";
  * switches to its global dark mood (body.scroll-dark) it becomes a moon that
  * rises as you keep scrolling.
  */
+// Fixed, seeded star positions so server and client render the same sky
+const STARS = (() => {
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  return Array.from({ length: 90 }, () => ({
+    left: rand() * 100,
+    top: rand() * 100,
+    size: rand() < 0.15 ? 2.5 : rand() < 0.5 ? 1.6 : 1,
+    delay: rand() * 6,
+    duration: 3 + rand() * 4,
+  }));
+})();
+
 export function SkyCycle() {
   const ref = useRef<HTMLDivElement>(null);
   const [night, setNight] = useState(false);
@@ -73,6 +86,27 @@ export function SkyCycle() {
   }, []);
 
   return (
+    <>
+    <div
+      aria-hidden
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-[2000ms] ${night ? "opacity-100" : "opacity-0"}`}
+    >
+      <style>{`@keyframes kj-twinkle{0%,100%{opacity:.25}50%{opacity:1}}`}</style>
+      {STARS.map((star, i) => (
+        <span
+          key={i}
+          className="absolute rounded-full bg-[#f8f4ea]"
+          style={{
+            left: `${star.left}%`,
+            top: `${star.top}%`,
+            width: star.size,
+            height: star.size,
+            boxShadow: star.size > 2 ? "0 0 6px rgba(248,244,234,0.8)" : undefined,
+            animation: `kj-twinkle ${star.duration}s ease-in-out ${star.delay}s infinite`,
+          }}
+        />
+      ))}
+    </div>
     <div
       ref={ref}
       aria-hidden
@@ -117,5 +151,6 @@ export function SkyCycle() {
         <circle cx="100" cy="100" r="44" fill="#f3ecd8" mask="url(#sky-crescent)" />
       </svg>
     </div>
+    </>
   );
 }

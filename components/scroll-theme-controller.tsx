@@ -56,33 +56,32 @@ export function ScrollThemeController() {
 
     let targetIsDark: boolean | null = null;
 
+    // Mood follows the scroll from the retreat section down to the reserve section
     const updateTheme = () => {
-      const rooms = document.querySelector<HTMLElement>("#rooms");
-      if (!rooms) return;
+      const retreat = document.querySelector<HTMLElement>("#retreat");
+      const reserve = document.querySelector<HTMLElement>("#reserve");
+      if (!retreat || !reserve) return;
 
-      const roomsBounds = rooms.getBoundingClientRect();
-      const roomsCenter = roomsBounds.top + roomsBounds.height / 2;
-      const shouldBeDark = roomsCenter <= window.innerHeight / 2;
+      const top = retreat.getBoundingClientRect().top + window.scrollY;
+      const bottom = reserve.getBoundingClientRect().bottom + window.scrollY;
+      const probe = window.scrollY + window.innerHeight * 0.5;
+      const p = Math.min(Math.max((probe - top) / Math.max(bottom - top, 1), 0), 1);
+      theme.progress(p);
+
+      const shouldBeDark = p >= 0.5;
       if (shouldBeDark === targetIsDark) return;
-
       targetIsDark = shouldBeDark;
       body.classList.toggle("scroll-dark", shouldBeDark);
       window.dispatchEvent(
-        new CustomEvent("kayjay-theme-change", {
-          detail: { dark: shouldBeDark },
-        }),
+        new CustomEvent("kayjay-theme-change", { detail: { dark: shouldBeDark } }),
       );
-      if (shouldBeDark) {
-        theme.play();
-      } else {
-        theme.reverse();
-      }
     };
 
     const trigger = ScrollTrigger.create({
-      trigger: "#rooms",
-      start: "center center",
-      end: "max",
+      trigger: "#retreat",
+      start: "top top",
+      endTrigger: "#reserve",
+      end: "bottom bottom",
       onUpdate: updateTheme,
       onRefresh: updateTheme,
     });
