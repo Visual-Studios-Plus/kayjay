@@ -221,3 +221,14 @@ textarea.field {
 }
 .film::before { top: 6px; }
 .film::after { bottom: 6px; }
+
+/* Illustrations behind the day timeline */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-sway { animation: scene-sway 7s ease-in-out infinite alternate; }
+  .scene-bob { animation: scene-bob 5s ease-in-out infinite alternate; }
+  .scene-glow { animation: scene-glow 3.5s ease-in-out infinite alternate; }
+}
+
+@keyframes scene-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes scene-bob { from { transform: translateY(0); } to { transform: translateY(8px); } }
+@keyframes scene-glow { from { opacity: 0.55; } to { opacity: 1; } }

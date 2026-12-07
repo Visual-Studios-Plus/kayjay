@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ParallaxGroup } from "@/components/parallax-group";
 import { LazyVideo } from "@/components/lazy-video";
 import { TimelineLine } from "@/components/timeline-line";
+import { TimelineScene } from "@/components/timeline-scene";
 import type React from "react";
 import type { ReactNode } from "react";
 
@@ -222,7 +223,7 @@ export function DayTimeline() {
 
         {/* Timeline */}
         <div className="relative">
-          <TimelineLine className="left-[8px] md:left-1/2 md:-translate-x-1/2" />
+          <TimelineLine className="z-10 left-[8px] md:left-1/2 md:-translate-x-1/2" />
 
           <ol className="relative space-y-24 pt-16 md:space-y-32">
             {STOPS.map((stop, index) => {
@@ -232,21 +233,23 @@ export function DayTimeline() {
                   key={stop.title}
                   className="relative grid grid-cols-[18px_1fr] items-center gap-x-6 gap-y-10 md:grid-cols-[1fr_18px_1fr] md:gap-x-12"
                 >
+                  <TimelineScene index={index} flip={flip} />
+
                   {/* Collage */}
-                  <div className={`col-start-2 row-start-2 md:row-start-1 ${flip ? "md:col-start-3" : "md:col-start-1"}`}>
+                  <div className={`relative col-start-2 row-start-2 md:row-start-1 ${flip ? "md:col-start-3" : "md:col-start-1"}`}>
                     <Collage stop={stop} index={index} flip={flip} />
                   </div>
 
                   {/* Dot on the line */}
                   <span
                     aria-hidden
-                    className="col-start-1 row-start-1 h-[14px] w-[14px] justify-self-center rounded-full border-2 border-ink bg-cream md:col-start-2"
+                    className="relative z-20 col-start-1 row-start-1 h-[14px] w-[14px] justify-self-center rounded-full border-2 border-ink bg-cream md:col-start-2"
                   />
 
                   {/* Text */}
                   <div
                     data-reveal
-                    className={`col-start-2 row-start-1 ${flip ? "md:col-start-1 md:text-right" : "md:col-start-3"}`}
+                    className={`relative col-start-2 row-start-1 ${flip ? "md:col-start-1 md:text-right" : "md:col-start-3"}`}
                   >
                     <span className="inline-block rounded-full border border-ink/60 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink">
                       {stop.time}
@@ -262,7 +265,7 @@ export function DayTimeline() {
 
           {/* End of the line: the line stops at this dot */}
           <div className="relative mt-20 h-[14px]">
-            <span aria-hidden className="absolute left-[2px] top-0 h-[14px] w-[14px] rounded-full bg-ink md:left-1/2 md:-translate-x-1/2" />
+            <span aria-hidden className="absolute left-[2px] top-0 z-20 h-[14px] w-[14px] rounded-full bg-ink md:left-1/2 md:-translate-x-1/2" />
           </div>
         </div>
         <p className="pl-[34px] pt-6 font-display text-[26px] italic text-pink md:pl-0 md:text-center">
