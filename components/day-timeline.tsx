@@ -88,9 +88,9 @@ const STOPS: Stop[] = [
     title: "Dinner by the sea",
     text: "Fresh catch, island spice and candlelight on the terrace as the tide rolls in.",
     note: "save room for dessert",
-    image: "/images/images/2-N.jpg",
-    video: "/images/timeline/roasting-fish.webm",
-    alt: "Candlelit dinner tables on the terrace by the sea",
+    image: "/images/timeline/dinner-by-the-sea.jpg",
+    video: "/images/timeline/dinner-by-the-sea.mp4",
+    alt: "Two friends laughing over dinner and cocktails in a warmly lit restaurant",
     tilt: "-rotate-2",
     icon: (
       <svg {...iconProps}>
@@ -124,7 +124,7 @@ const COLLAGE: { a: string; b: string; round: string }[] = [
   { a: `${T}clip-pool-floating.mp4`, b: "/images/grounds.jpg", round: "/images/pool.jpg" },
   { a: `${T}clip-sea-swim.mp4`, b: `${T}clip-beach-joy.mp4`, round: "/images/ocean.jpg" },
   { a: `${T}clip-sunset-friends.mp4`, b: `${T}people-sunset-friends.jpg`, round: "/images/images/3-D.jpg" },
-  { a: `${T}clip-beach-cocktails.mp4`, b: `${T}people-friends-dinner.jpg`, round: "/images/images/2-D.jpg" },
+  { a: `${T}clip-two-cocktails.mp4`, b: `${T}people-friends-dinner.jpg`, round: "/images/images/2-D.jpg" },
   { a: `${T}clip-sparklers.mp4`, b: "/images/images/5-NR.jpg", round: "/images/images/1-DR.jpg" },
 ];
 

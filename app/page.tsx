@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { SkyCycle } from "@/components/sky-cycle";
 import { DayTimeline } from "@/components/day-timeline";
+import { LazyVideo } from "@/components/lazy-video";
 import { Logo } from "@/components/logo";
 import { RoomsCarousel, ExperiencesFeature } from "@/components/rooms-carousel";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -24,15 +25,22 @@ export default function HomePage() {
           id="hero"
           className="relative flex h-svh max-h-[1080px] min-h-[720px] items-center overflow-hidden"
         >
-          <Image
-            src="/images/rktkn-ssOtyGE8CyE-unsplash.jpg"
-            alt="A turquoise pool with wicker chairs and white umbrellas under tall palms by the sea"
-            fill
-            priority
-            sizes="100vw"
-            data-hero-parallax
-            className="object-cover object-center"
-          />
+          <div data-hero-parallax className="absolute inset-0">
+            {/* First frame of the video: shows instantly, and stays for reduced motion */}
+            <Image
+              src="/images/hero-video-poster.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <LazyVideo
+              src="/videos/hero.mp4"
+              label="A long resort pool lined with tall palms and terracotta roofs, with the sea behind"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/15 to-ink/40" />
 
           <div className="container-x relative z-10 flex flex-col items-center text-center text-cream">
